@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H Global Store</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; background:#000; overflow:hidden; font-family: Georgia, 'Times New Roman', serif; }
+
+  /* ---------- INTRO / PRELOADER ---------- */
+  #intro {
+    position:fixed; inset:0; background:#000;
+    display:flex; align-items:center; justify-content:center;
+    transition: opacity .8s ease, visibility .8s;
+    z-index:10;
+  }
+  #intro.hide { opacity:0; visibility:hidden; pointer-events:none; }
+
+  /* Stage keeps the exact 16:9 design proportions at every screen size,
+     so every element stays exactly where the design picture puts it. */
+  .stage {
+    position:relative;
+    width:min(100vw, 177.78vh);
+    aspect-ratio:16/9;
+    max-height:100vh;
+    overflow:hidden;
+    background:#000;
+  }
+  .stage > img.base {
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:fill; display:block;
+    user-select:none; -webkit-user-drag:none;
+  }
+
+  /* --- Rotating globe ---
+     The globe sits in the centre of the design (approx 50% x, 31.5% y,
+     approx 29% of stage width across). Inside its circle:
+       1) the earth background scrolls sideways on a loop, like the earth turning
+       2) a golden cage ring turns slowly in place over it
+     The MH mark in the design picture stays in place in front. */
+  .globe {
+    position:absolute;
+    left:50%; top:31.5%;
+    width:29.5%;
+    aspect-ratio:1/1;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .globe .earth {
+    position:absolute; inset:0;
+    background-image:url('assets/earth-texture.png');
+    background-repeat:repeat-x;
+    background-size:auto 100%;
+    opacity:.38;
+    mix-blend-mode:screen;
+    animation: earthTurn 28s linear infinite;
+  }
+  @keyframes earthTurn {
+    from { background-position-x: 0; }
+    to   { background-position-x: -960px; }
+  }
+  .globe .cage {
+    position:absolute; inset:-2%;
+    border-radius:50%;
+    background:
+      conic-gradient(from 0deg,
+        transparent 0deg, rgba(255,196,64,.34) 18deg, transparent 42deg,
+        transparent 90deg, rgba(255,196,64,.22) 112deg, transparent 138deg,
+        transparent 180deg, rgba(255,196,64,.34) 202deg, transparent 228deg,
+        transparent 270deg, rgba(255,196,64,.22) 292deg, transparent 318deg,
+        transparent 360deg);
+    mix-blend-mode:screen;
+    animation: cageTurn 16s linear infinite;
+  }
+  @keyframes cageTurn {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  /* Orbit ring around the globe, turning in place */
+  .orbit {
+    position:absolute;
+    left:50%; top:38.5%;
+    width:41%;
+    aspect-ratio: 41 / 10.5;
+    transform:translate(-50%,-50%) rotate(-4deg);
+    border-radius:50%;
+    border: 2px solid rgba(255,190,60,.0);
+    border-top-color: rgba(255,205,90,.75);
+    border-bottom-color: rgba(255,170,40,.45);
+    filter: drop-shadow(0 0 6px rgba(255,180,50,.8));
+    pointer-events:none;
+    animation: orbitTurn 9s linear infinite;
+  }
+  @keyframes orbitTurn {
+    0%   { transform:translate(-50%,-50%) rotate(-4deg) scaleX(1); }
+    50%  { transform:translate(-50%,-50%) rotate(-1deg) scaleX(.965); }
+    100% { transform:translate(-50%,-50%) rotate(-4deg) scaleX(1); }
+  }
+
+  /* --- Click targets placed exactly over the buttons in the design --- */
+  .hotspot {
+    position:absolute; border:0; background:transparent; cursor:pointer;
+    border-radius:999px;
+  }
+  .hotspot:focus-visible { outline:2px solid #ffd977; outline-offset:3px; }
+  #skipBtn { right:1.6%; top:3.9%; width:11.3%; height:5.6%; }
+  #exploreBtn { left:50%; bottom:9.5%; transform:translateX(-50%); width:24.5%; height:10%; }
+
+  /* ---------- STORE PLACEHOLDER (filled by the next designs) ---------- */
+  #store {
+    position:fixed; inset:0; background:#070503; color:#e9c979;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; text-align:center; padding:24px;
+    opacity:0; visibility:hidden; transition: opacity .8s ease, visibility .8s;
+  }
+  #store.show { opacity:1; visibility:visible; }
+  #store h1 { font-size:clamp(26px, 5vw, 46px); letter-spacing:.14em; font-weight:700; }
+  #store p { font-size:clamp(14px, 2.4vw, 19px); color:#c8a75e; font-style:italic; }
+</style>
+</head>
+<body>
+
+  <!-- INTRO / PRELOADER -->
+  <div id="intro" role="dialog" aria-label="M.H Global Store intro">
+    <div class="stage">
+      <img class="base" src="assets/intro.png" alt="M.H Global Store - Style That Defines You">
+      <div class="globe" aria-hidden="true">
+        <div class="earth"></div>
+        <div class="cage"></div>
+      </div>
+      <div class="orbit" aria-hidden="true"></div>
+      <button class="hotspot" id="skipBtn" aria-label="Skip Intro"></button>
+      <button class="hotspot" id="exploreBtn" aria-label="Explore Store"></button>
+    </div>
+  </div>
+
+  <!-- STORE: the next design pictures will build this out -->
+  <main id="store" aria-hidden="true">
+    <h1>M.H GLOBAL STORE</h1>
+    <p>Style That Defines You.</p>
+    <p>The store pages will be built here from the next designs.</p>
+  </main>
+
+<script>
+  function enterStore() {
+    document.getElementById('intro').classList.add('hide');
+    var store = document.getElementById('store');
+    store.classList.add('show');
+    store.setAttribute('aria-hidden', 'false');
+  }
+  document.getElementById('exploreBtn').addEventListener('click', enterStore);
+  document.getElementById('skipBtn').addEventListener('click', enterStore);
+</script>
+</body>
+</html>
