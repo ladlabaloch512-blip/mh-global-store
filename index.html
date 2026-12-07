@@ -4,152 +4,223 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>M.H Global Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { height:100%; background:#000; overflow:hidden; font-family: Georgia, 'Times New Roman', serif; }
+  html, body { height:100%; }
+  body {
+    background:#000; color:#f3d27a; overflow:hidden;
+    font-family:'Cinzel', Georgia, serif;
+  }
 
-  /* ---------- INTRO / PRELOADER ---------- */
+  /* ================= INTRO: a real coded page ================= */
   #intro {
-    position:fixed; inset:0; background:#000;
-    display:flex; align-items:center; justify-content:center;
-    transition: opacity .8s ease, visibility .8s;
-    z-index:10;
+    position:fixed; inset:0; z-index:10;
+    display:flex; flex-direction:column; align-items:center;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 30%, rgba(255,170,40,.14), transparent 60%),
+      repeating-linear-gradient(90deg, #000 0 46px, rgba(255,190,70,.05) 46px 48px, #050403 48px 94px),
+      linear-gradient(#030202, #000);
+    transition:opacity .8s ease, visibility .8s;
   }
   #intro.hide { opacity:0; visibility:hidden; pointer-events:none; }
 
-  /* Stage keeps the exact 16:9 design proportions at every screen size,
-     so every element stays exactly where the design picture puts it. */
-  .stage {
-    position:relative;
-    width:min(100vw, 177.78vh);
-    aspect-ratio:16/9;
-    max-height:100vh;
-    overflow:hidden;
-    background:#000;
+  /* thin gold light strips on both sides, as in the design */
+  .strip { position:absolute; top:0; bottom:0; width:3px;
+    background:linear-gradient(#000, #ffb52e 30%, #ffe9a8 50%, #ffb52e 70%, #000);
+    box-shadow:0 0 14px 3px rgba(255,180,60,.55); }
+  .strip.l1 { left:6.5%; } .strip.l2 { left:9%; opacity:.55; }
+  .strip.r1 { right:6.5%; } .strip.r2 { right:9%; opacity:.55; }
+
+  /* Skip Intro: a real button */
+  #skipBtn {
+    position:absolute; top:22px; right:26px; z-index:5;
+    font-family:'Cinzel', serif; font-size:15px; letter-spacing:.06em;
+    color:#ffe9a8; background:rgba(0,0,0,.72);
+    border:1.5px solid #d99a26; border-radius:999px;
+    padding:10px 20px; cursor:pointer;
+    transition:box-shadow .25s, transform .25s, background .25s;
   }
-  .stage > img.base {
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:fill; display:block;
-    user-select:none; -webkit-user-drag:none;
+  #skipBtn:hover { box-shadow:0 0 18px rgba(255,180,60,.75); transform:translateY(-1px); background:#1a1206; }
+  #skipBtn .arr { color:#ffb52e; font-weight:900; }
+
+  /* Side banners, built in code like the design */
+  .banner {
+    position:absolute; top:15%; width:150px; padding:64px 10px 44px;
+    background:linear-gradient(#0a0805, #000);
+    border:1.5px solid #c9922e; text-align:center; z-index:2;
+    clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  }
+  .banner.left { left:4.2%; } .banner.right { right:4.2%; }
+  .banner svg { width:44px; height:auto; }
+  .banner .bname { margin-top:12px; font-size:16px; font-weight:700; letter-spacing:.12em; line-height:1.5; color:#eec26a; }
+  .banner .rule { margin:10px auto 0; width:56px; border-top:1px solid #c9922e; position:relative; }
+  .banner .rule::after { content:""; position:absolute; left:50%; top:5px; width:6px; height:6px;
+    background:#eec26a; transform:translateX(-50%) rotate(45deg); }
+
+  /* Centre stage */
+  .hero { position:relative; margin-top:2.2vh; width:min(800px, 94vw); text-align:center; z-index:3; }
+
+  /* Animated earth backdrop behind the globe: a background layer whose
+     position is moved by JavaScript, so the world map keeps drifting */
+  .backdrop {
+    position:absolute; left:50%; top:-4%; transform:translateX(-50%);
+    width:122%; aspect-ratio:960/425; border-radius:50%;
+    background-image:url('assets/backdrop.png');
+    background-repeat:repeat-x; background-size:auto 100%;
+    opacity:.85; pointer-events:none;
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 55%, transparent 72%);
+            mask-image:radial-gradient(ellipse at center, #000 55%, transparent 72%);
   }
 
-  /* --- Rotating globe ---
-     The globe sits in the centre of the design (approx 50% x, 31.5% y,
-     approx 29% of stage width across). Inside its circle:
-       1) the earth background scrolls sideways on a loop, like the earth turning
-       2) a golden cage ring turns slowly in place over it
-     The MH mark in the design picture stays in place in front. */
-  .globe {
-    position:absolute;
-    left:50%; top:31.5%;
-    width:29.5%;
-    aspect-ratio:1/1;
-    transform:translate(-50%,-50%);
-    border-radius:50%;
-    overflow:hidden;
-    pointer-events:none;
+  /* The globe: cropped from the design, a real page element.
+     JavaScript turns it in place (rotateY sway, like the earth turning)
+     and a gold ring turns around it. */
+  .globeWrap {
+    position:relative; width:min(400px, 62vw); aspect-ratio:1; margin:3.5vh auto 0;
+    perspective:900px;
   }
-  .globe .earth {
-    position:absolute; inset:0;
-    background-image:url('assets/earth-texture.png');
-    background-repeat:repeat-x;
-    background-size:auto 100%;
-    opacity:.38;
-    mix-blend-mode:screen;
-    animation: earthTurn 28s linear infinite;
+  #globe {
+    width:100%; height:100%; border-radius:50%; display:block;
+    box-shadow:0 0 60px 10px rgba(255,170,40,.35), inset 0 0 40px rgba(0,0,0,.6);
+    will-change:transform;
   }
-  @keyframes earthTurn {
-    from { background-position-x: 0; }
-    to   { background-position-x: -960px; }
+  h1.title {
+    margin-top:2.6vh; font-size:clamp(28px, 5.6vw, 56px); font-weight:900; letter-spacing:.08em;
+    background:linear-gradient(#fff2c4, #f7c948 45%, #a8741a 80%, #f7c948);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 26px rgba(255,180,60,.12);
+    white-space:nowrap;
   }
-  .globe .cage {
-    position:absolute; inset:-2%;
-    border-radius:50%;
-    background:
-      conic-gradient(from 0deg,
-        transparent 0deg, rgba(255,196,64,.34) 18deg, transparent 42deg,
-        transparent 90deg, rgba(255,196,64,.22) 112deg, transparent 138deg,
-        transparent 180deg, rgba(255,196,64,.34) 202deg, transparent 228deg,
-        transparent 270deg, rgba(255,196,64,.22) 292deg, transparent 318deg,
-        transparent 360deg);
-    mix-blend-mode:screen;
-    animation: cageTurn 16s linear infinite;
-  }
-  @keyframes cageTurn {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-  /* Orbit ring around the globe, turning in place */
-  .orbit {
-    position:absolute;
-    left:50%; top:38.5%;
-    width:41%;
-    aspect-ratio: 41 / 10.5;
-    transform:translate(-50%,-50%) rotate(-4deg);
-    border-radius:50%;
-    border: 2px solid rgba(255,190,60,.0);
-    border-top-color: rgba(255,205,90,.75);
-    border-bottom-color: rgba(255,170,40,.45);
-    filter: drop-shadow(0 0 6px rgba(255,180,50,.8));
-    pointer-events:none;
-    animation: orbitTurn 9s linear infinite;
-  }
-  @keyframes orbitTurn {
-    0%   { transform:translate(-50%,-50%) rotate(-4deg) scaleX(1); }
-    50%  { transform:translate(-50%,-50%) rotate(-1deg) scaleX(.965); }
-    100% { transform:translate(-50%,-50%) rotate(-4deg) scaleX(1); }
+  .crownRule { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:1.2vh; }
+  .crownRule .line { width:min(180px, 26vw); border-top:1.5px solid #c9922e; }
+  .crownRule svg { width:30px; }
+  .tagline {
+    font-family:'Great Vibes', cursive; font-size:clamp(26px, 4.6vw, 46px); color:#f0cd72;
+    margin-top:.6vh; text-shadow:0 0 14px rgba(255,180,60,.35);
   }
 
-  /* --- Click targets placed exactly over the buttons in the design --- */
-  .hotspot {
-    position:absolute; border:0; background:transparent; cursor:pointer;
-    border-radius:999px;
-  }
-  .hotspot:focus-visible { outline:2px solid #ffd977; outline-offset:3px; }
-  #skipBtn { right:1.6%; top:3.9%; width:11.3%; height:5.6%; }
-  #exploreBtn { left:50%; bottom:9.5%; transform:translateX(-50%); width:24.5%; height:10%; }
+  /* Podium, built in code */
+  .podium { position:relative; width:min(620px, 92vw); height:64px; margin-top:2.4vh; }
+  .podium .step { position:absolute; left:50%; transform:translateX(-50%); border-radius:50%;
+    border:2px solid rgba(255,190,70,.75); background:radial-gradient(ellipse at 50% 35%, #241a08, #060403 70%);
+    box-shadow:0 0 22px rgba(255,170,40,.28); }
+  .podium .s1 { width:62%; height:34px; top:0; }
+  .podium .s2 { width:84%; height:42px; top:14px; }
+  .podium .s3 { width:100%; height:50px; top:28px; }
 
-  /* ---------- STORE PLACEHOLDER (filled by the next designs) ---------- */
-  #store {
-    position:fixed; inset:0; background:#070503; color:#e9c979;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:14px; text-align:center; padding:24px;
-    opacity:0; visibility:hidden; transition: opacity .8s ease, visibility .8s;
+  /* Explore Store: the button cropped from the design, used as a real
+     button image, with a hover effect over it */
+  #exploreBtn {
+    position:relative; margin-top:-16px; z-index:4;
+    background:none; border:0; cursor:pointer; padding:0;
+    transition:transform .25s ease, filter .25s ease;
   }
+  #exploreBtn img { width:min(360px, 74vw); display:block; mix-blend-mode:screen;
+    filter:drop-shadow(0 0 10px rgba(255,170,40,.35)); }
+  #exploreBtn::after {
+    content:""; position:absolute; inset:6% 4%; border-radius:999px;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,240,190,.45) 50%, transparent 70%);
+    background-size:250% 100%; background-position:120% 0; mix-blend-mode:screen;
+    transition:background-position .6s ease; pointer-events:none;
+  }
+  #exploreBtn:hover { transform:scale(1.045) translateY(-2px); filter:brightness(1.18); }
+  #exploreBtn:hover::after { background-position:-60% 0; }
+  #exploreBtn:hover img { filter:drop-shadow(0 0 26px rgba(255,185,55,.95)); }
+
+  /* gold spheres from the design, as page elements */
+  .sphere { position:absolute; bottom:11%; width:118px; border-radius:50%;
+    box-shadow:0 0 24px rgba(255,170,40,.3); z-index:2; }
+  .sphere.left { left:5.5%; } .sphere.right { right:5.5%; }
+
+  /* reflective floor */
+  .floor { position:absolute; left:0; right:0; bottom:0; height:13%;
+    background:linear-gradient(rgba(255,180,60,.14), rgba(0,0,0,.92) 65%);
+    border-top:1px solid rgba(255,190,70,.35); z-index:1; }
+
+  @media (max-width:900px) { .banner, .sphere { display:none; } }
+  @media (max-height:560px) { .globeWrap { width:min(300px, 50vw); } .podium { display:none; } }
+
+  /* ================= STORE PLACEHOLDER ================= */
+  #store { position:fixed; inset:0; background:#070503; color:#e9c979; z-index:9;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    text-align:center; padding:24px; opacity:0; visibility:hidden; transition:opacity .8s, visibility .8s; }
   #store.show { opacity:1; visibility:visible; }
-  #store h1 { font-size:clamp(26px, 5vw, 46px); letter-spacing:.14em; font-weight:700; }
-  #store p { font-size:clamp(14px, 2.4vw, 19px); color:#c8a75e; font-style:italic; }
+  #store h1 { font-size:clamp(26px, 5vw, 46px); letter-spacing:.14em; }
+  #store p { color:#c8a75e; font-style:italic; font-family:Georgia, serif; }
 </style>
 </head>
 <body>
 
-  <!-- INTRO / PRELOADER -->
-  <div id="intro" role="dialog" aria-label="M.H Global Store intro">
-    <div class="stage">
-      <img class="base" src="assets/intro.png" alt="M.H Global Store - Style That Defines You">
-      <div class="globe" aria-hidden="true">
-        <div class="earth"></div>
-        <div class="cage"></div>
-      </div>
-      <div class="orbit" aria-hidden="true"></div>
-      <button class="hotspot" id="skipBtn" aria-label="Skip Intro"></button>
-      <button class="hotspot" id="exploreBtn" aria-label="Explore Store"></button>
-    </div>
+<div id="intro">
+  <div class="strip l1"></div><div class="strip l2"></div>
+  <div class="strip r1"></div><div class="strip r2"></div>
+  <div class="floor"></div>
+
+  <button id="skipBtn">Skip Intro <span class="arr">&gt;&gt;</span></button>
+
+  <div class="banner left" aria-hidden="true">
+    <svg viewBox="0 0 64 44"><path d="M6 36 L2 12 L20 24 L32 6 L44 24 L62 12 L58 36 Z M6 40 H58" fill="#e9bc55" stroke="#a8741a" stroke-width="2"/></svg>
+    <div class="bname">M.H GLOBAL<br>STORE</div><div class="rule"></div>
+  </div>
+  <div class="banner right" aria-hidden="true">
+    <svg viewBox="0 0 64 44"><path d="M6 36 L2 12 L20 24 L32 6 L44 24 L62 12 L58 36 Z M6 40 H58" fill="#e9bc55" stroke="#a8741a" stroke-width="2"/></svg>
+    <div class="bname">M.H GLOBAL<br>STORE</div><div class="rule"></div>
   </div>
 
-  <!-- STORE: the next design pictures will build this out -->
-  <main id="store" aria-hidden="true">
-    <h1>M.H GLOBAL STORE</h1>
-    <p>Style That Defines You.</p>
-    <p>The store pages will be built here from the next designs.</p>
-  </main>
+  <img class="sphere left" src="assets/sphere-left.png" alt="" aria-hidden="true">
+  <img class="sphere right" src="assets/sphere-right.png" alt="" aria-hidden="true">
+
+  <div class="hero">
+    <div class="backdrop" id="backdrop"></div>
+    <div class="globeWrap">
+      <img id="globe" src="assets/globe.png" alt="M.H Global Store globe">
+    </div>
+
+    <h1 class="title">M.H GLOBAL STORE</h1>
+    <div class="crownRule">
+      <span class="line"></span>
+      <svg viewBox="0 0 64 44"><path d="M6 36 L2 12 L20 24 L32 6 L44 24 L62 12 L58 36 Z M6 40 H58" fill="#e9bc55" stroke="#a8741a" stroke-width="2"/></svg>
+      <span class="line"></span>
+    </div>
+    <div class="tagline">Style That Defines You.</div>
+
+    <div class="podium" aria-hidden="true">
+      <div class="step s3"></div><div class="step s2"></div><div class="step s1"></div>
+    </div>
+    <button id="exploreBtn" aria-label="Explore Store"><img src="assets/button.png" alt="Explore Store"></button>
+  </div>
+</div>
+
+<main id="store" aria-hidden="true">
+  <h1>M.H GLOBAL STORE</h1>
+  <p>Style That Defines You.</p>
+  <p>The store pages will be built here from the next designs.</p>
+</main>
 
 <script>
+  // Globe turning in place, driven by JavaScript: a steady rotateY sway
+  // like the earth turning on its axis, with a soft float.
+  var globe = document.getElementById('globe');
+  var backdrop = document.getElementById('backdrop');
+  var start = null, bgX = 0;
+  function tick(ts) {
+    if (!start) start = ts;
+    var t = (ts - start) / 1000;
+    var turn = Math.sin(t * 0.55) * 14;          // degrees, left-right turn
+    var floatY = Math.sin(t * 0.9) * 5;          // gentle float
+    globe.style.transform = 'rotateY(' + turn + 'deg) translateY(' + floatY + 'px)';
+    bgX = (t * 14) % 960;                        // world map drifting behind the globe
+    backdrop.style.backgroundPositionX = (-bgX) + 'px';
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
   function enterStore() {
     document.getElementById('intro').classList.add('hide');
-    var store = document.getElementById('store');
-    store.classList.add('show');
-    store.setAttribute('aria-hidden', 'false');
+    var s = document.getElementById('store');
+    s.classList.add('show'); s.setAttribute('aria-hidden', 'false');
   }
   document.getElementById('exploreBtn').addEventListener('click', enterStore);
   document.getElementById('skipBtn').addEventListener('click', enterStore);
