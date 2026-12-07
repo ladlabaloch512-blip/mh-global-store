@@ -67,7 +67,7 @@
   .backdrop {
     position:absolute; left:50%; top:-4%; transform:translateX(-50%);
     width:122%; aspect-ratio:960/425; border-radius:50%;
-    background-image:url('assets/backdrop.png');
+    background-image:url('assets/backdrop.png?v=3');
     background-repeat:repeat-x; background-size:auto 100%;
     opacity:.85; pointer-events:none;
     -webkit-mask-image:radial-gradient(ellipse at center, #000 55%, transparent 72%);
@@ -78,7 +78,7 @@
      JavaScript turns it in place (rotateY sway, like the earth turning)
      and a gold ring turns around it. */
   .globeWrap {
-    position:relative; width:min(400px, 62vw); aspect-ratio:1; margin:3.5vh auto 0;
+    position:relative; width:min(380px, 62vw, 40vh); aspect-ratio:1; margin:2vh auto 0;
     perspective:900px;
   }
   #globe {
@@ -102,7 +102,7 @@
   }
 
   /* Podium, built in code */
-  .podium { position:relative; width:min(620px, 92vw); height:64px; margin-top:2.4vh; }
+  .podium { position:relative; width:min(620px, 92vw); height:52px; margin-top:1.4vh; }
   .podium .step { position:absolute; left:50%; transform:translateX(-50%); border-radius:50%;
     border:2px solid rgba(255,190,70,.75); background:radial-gradient(ellipse at 50% 35%, #241a08, #060403 70%);
     box-shadow:0 0 22px rgba(255,170,40,.28); }
@@ -117,7 +117,7 @@
     background:none; border:0; cursor:pointer; padding:0;
     transition:transform .25s ease, filter .25s ease;
   }
-  #exploreBtn img { width:min(360px, 74vw); display:block; mix-blend-mode:screen;
+  #exploreBtn img { width:min(330px, 74vw); display:block; mix-blend-mode:screen;
     filter:drop-shadow(0 0 10px rgba(255,170,40,.35)); }
   #exploreBtn::after {
     content:""; position:absolute; inset:6% 4%; border-radius:999px;
@@ -169,13 +169,13 @@
     <div class="bname">M.H GLOBAL<br>STORE</div><div class="rule"></div>
   </div>
 
-  <img class="sphere left" src="assets/sphere-left.png" alt="" aria-hidden="true">
-  <img class="sphere right" src="assets/sphere-right.png" alt="" aria-hidden="true">
+  <img class="sphere left" src="assets/sphere-left.png?v=3" alt="" aria-hidden="true">
+  <img class="sphere right" src="assets/sphere-right.png?v=3" alt="" aria-hidden="true">
 
   <div class="hero">
     <div class="backdrop" id="backdrop"></div>
     <div class="globeWrap">
-      <img id="globe" src="assets/globe.png" alt="M.H Global Store globe">
+      <img id="globe" src="assets/globe.png?v=3" alt="M.H Global Store globe" onerror="this.onerror=null;this.src='assets/globe.png?v=retry1';">
     </div>
 
     <h1 class="title">M.H GLOBAL STORE</h1>
@@ -189,7 +189,7 @@
     <div class="podium" aria-hidden="true">
       <div class="step s3"></div><div class="step s2"></div><div class="step s1"></div>
     </div>
-    <button id="exploreBtn" aria-label="Explore Store"><img src="assets/button.png" alt="Explore Store"></button>
+    <button id="exploreBtn" aria-label="Explore Store"><img src="assets/button.png?v=3" alt="Explore Store"></button>
   </div>
 </div>
 
