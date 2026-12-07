@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+
+<section class="block" style="padding-top:36px">
+  <div class="wrap" id="coArea"></div>
+</section>
+
+<div id="chrome-bottom"></div>
+<script src="store.js"></script>
+<script>
+mountChrome('');
+$('#heroSlot').innerHTML = heroHTML('CHECKOUT','Complete Your Order');
+function render(){
+  const cart = getCart();
+  const area = $('#coArea');
+  if(!cart.length){
+    area.innerHTML = `<div class="empty-box"><h3>NOTHING TO CHECK OUT</h3><p>Your cart is empty. Add products first, then come back to checkout.</p><br><a class="btn btn-gold" href="shop.html">GO TO SHOP</a></div>`;
+    return;
+  }
+  const sub = cart.reduce((a,l)=>a + byId(l.id).price*l.qty, 0);
+  const lines = cart.map(l=>{ const p=byId(l.id); return `<div class="row"><span>${p.name} \u00D7 ${l.qty}</span><span>${fmt(p.price*l.qty)}</span></div>`; }).join('');
+  area.innerHTML = `<form id="coForm"><div class="two-col">
+    <div>
+      <div class="field"><label>Full Name</label><input required id="fName" placeholder="Your full name"></div>
+      <div class="field"><label>Phone Number</label><input required id="fPhone" type="tel" placeholder="03XX XXXXXXX"></div>
+      <div class="field"><label>Email</label><input id="fEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Complete Address</label><textarea required id="fAddr" rows="3" placeholder="House, street, area"></textarea></div>
+      <div class="field"><label>City</label><input required id="fCity" placeholder="Your city"></div>
+      <div class="field"><label>Payment Method</label>
+        <select id="fPay"><option>Cash on Delivery</option><option>Bank Transfer</option><option>Debit / Credit Card</option></select></div>
+      <div class="field"><label>Order Notes (optional)</label><textarea id="fNotes" rows="2" placeholder="Anything we should know"></textarea></div>
+    </div>
+    <div class="summary"><h3>YOUR ORDER</h3>
+      ${lines}
+      <div class="row"><span>Delivery Charges</span><span class="free">FREE</span></div>
+      <div class="row total"><span>Total Amount</span><span>${fmt(sub)}</span></div>
+      <button class="btn btn-gold btn-wide" type="submit" style="margin-top:16px">PLACE ORDER</button>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:12px">By placing this order you agree to our <a href="policies.html#terms" style="text-decoration:underline">Terms &amp; Conditions</a>.</p>
+    </div></div></form>`;
+  $('#coForm').onsubmit = e => {
+    e.preventDefault();
+    const num = 'MH-' + Math.floor(100000 + Math.random()*900000);
+    const orders = JSON.parse(localStorage.getItem('mh_orders')||'{}');
+    orders[num] = { phone: $('#fPhone').value, email: $('#fEmail').value, total: sub, status: 0, date: new Date().toISOString() };
+    localStorage.setItem('mh_orders', JSON.stringify(orders));
+    setCart([]);
+    area.innerHTML = `<div class="empty-box"><h3>ORDER PLACED. THANK YOU</h3>
+      <p>Your order number is <strong style="color:var(--gold-2)">${num}</strong>. Keep it safe to track your order.<br>Our team will call you shortly to confirm your order.</p><br>
+      <a class="btn btn-gold" href="track.html">TRACK YOUR ORDER</a> <a class="btn btn-dark" href="shop.html">CONTINUE SHOPPING</a></div>`;
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+}
+render();
+</script>
+</body>
+</html>

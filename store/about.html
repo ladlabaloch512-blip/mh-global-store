@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — About Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<div class="hero">
+  <div class="hero-in">
+    <img src="../assets/globe-crop.png" alt="M.H GLOBAL STORE" style="width:min(190px,42vw);margin:0 auto;border-radius:50%">
+    <h1>ABOUT US</h1>
+    <p>Our Story, Our Promise</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="pd-layout" style="align-items:center">
+      <img src="../assets/about-store.jpg" alt="Inside M.H GLOBAL STORE" style="border:1px solid var(--line);border-radius:6px;width:100%">
+      <div>
+        <h2 style="font-family:var(--serif);color:var(--gold-2);letter-spacing:1px;font-size:clamp(22px,3vw,30px)">WELCOME TO M.H GLOBAL STORE</h2>
+        <p style="font-family:var(--script);color:var(--gold);font-size:24px;margin:4px 0 14px">Style That Defines You.</p>
+        <p style="color:var(--muted);font-size:16px">Welcome to M.H GLOBAL STORE, your one-stop online shopping destination for premium quality products. We offer a wide range of fashion, watches, perfumes, accessories, electronics and lifestyle products, all under one trusted name.</p>
+        <p style="color:var(--muted);font-size:16px;margin-top:12px">Our mission is simple: give every customer in Pakistan genuine products, honest prices and service that treats them like family. From the moment you place an order to the moment it reaches your door, our team checks every detail.</p>
+        <div class="features" style="grid-template-columns:1fr 1fr;margin-top:22px" id="aboutFeat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>OUR MISSION &amp; VISION</h2><p>What Drives Us</p></div>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="review-card"><h3 style="font-family:var(--serif);color:var(--gold-2);margin-bottom:8px">OUR MISSION</h3>
+        <p>To make premium shopping easy and trustworthy for everyone in Pakistan: real products, fair prices, fast delivery and support that is always there when you need it.</p></div>
+      <div class="review-card"><h3 style="font-family:var(--serif);color:var(--gold-2);margin-bottom:8px">OUR VISION</h3>
+        <p>To become the most trusted online store in the country, a name customers think of first whenever they want quality they can believe in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>OUR PROMISE</h2><p>Quality &amp; Satisfaction</p></div>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="review-card"><h3 style="font-family:var(--serif);color:var(--gold-2);margin-bottom:8px">QUALITY COMMITMENT</h3>
+        <p>Every product in our store is selected and checked before it is listed, and checked again before dispatch. If it does not meet our standard, it does not leave our store.</p></div>
+      <div class="review-card"><h3 style="font-family:var(--serif);color:var(--gold-2);margin-bottom:8px">CUSTOMER SATISFACTION</h3>
+        <p>Your satisfaction is the measure of our success. Easy returns, honest information and a support team that listens: that is the promise behind every order at M.H GLOBAL STORE.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:34px"><a class="btn btn-gold" href="shop.html">EXPLORE THE STORE</a></div>
+  </div>
+</section>
+
+<div id="chrome-bottom"></div>
+<script src="store.js"></script>
+<script>
+mountChrome('about');
+$('#aboutFeat').innerHTML = [
+ ['shield','Premium Quality','Best products, checked twice'],
+ ['star','Trusted by Millions','Across all over Pakistan'],
+ ['headset','24/7 Support','Always here to help you'],
+ ['truck','Fast Delivery','Quick &amp; safe shipping'],
+].map(f=>`<div class="feature" style="padding:18px 12px">${ICONS[f[0]]}<h3 style="font-size:15px">${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Category</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+<section class="block" style="padding-top:36px">
+  <div class="wrap">
+    <div class="shop-tools"><span class="count-txt" id="countTxt"></span>
+      <select id="sortSel"><option value="best">Best Selling</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name A to Z</option></select></div>
+    <div class="grid" id="catGrid"></div>
+    <div class="sec-head" style="margin-top:56px"><h2>OTHER CATEGORIES</h2><p>Keep Exploring</p></div>
+    <div class="cats" id="otherCats"></div>
+  </div>
+</section>
+<div id="chrome-bottom"></div>
+<script src="store.js"></script>
+<script>
+mountChrome('');
+const cat = new URLSearchParams(location.search).get('cat') || 'Watches';
+document.title = 'M.H GLOBAL STORE — ' + cat;
+$('#heroSlot').innerHTML = heroHTML(cat.toUpperCase(), 'M.H GLOBAL STORE Collection');
+const catImg = {'Men':'shirt-black.jpg','Women':'handbag-pink.jpg','Fashion & Clothing':'jacket-brown.jpg','Watches':'watch-gold.jpg','Perfumes':'perfume.jpg','Accessories':'sunglasses.jpg','Electronics':'earbuds.jpg','Home & Lifestyle':'headphones.jpg'};
+function render(){
+  let list = PRODUCTS.filter(p=>p.cat===cat || p.sub===cat);
+  const s = $('#sortSel').value;
+  if(s==='low') list.sort((a,b)=>a.price-b.price);
+  if(s==='high') list.sort((a,b)=>b.price-a.price);
+  if(s==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(s==='best') list.sort((a,b)=>b.reviews-a.reviews);
+  $('#countTxt').textContent = list.length + ' product' + (list.length===1?'':'s') + ' in ' + cat;
+  gridInto('#catGrid', list);
+}
+$('#sortSel').addEventListener('input', render);
+render();
+$('#otherCats').innerHTML = CATS.filter(c=>c!==cat).map(c=>`<a class="cat-tile" href="category.html?cat=${encodeURIComponent(c)}"><img src="${IMG}${catImg[c]}" alt="${c}"><span class="cap">${c.toUpperCase()}</span></a>`).join('');
+</script>
+</body>
+</html>

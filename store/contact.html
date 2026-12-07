@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Contact Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+<section class="block" style="padding-top:36px">
+  <div class="wrap two-col">
+    <form id="cForm">
+      <div class="field"><label>Your Name</label><input required placeholder="Full name"></div>
+      <div class="field"><label>Phone Number</label><input required type="tel" placeholder="03XX XXXXXXX"></div>
+      <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Subject</label><input placeholder="What is this about?"></div>
+      <div class="field"><label>Message</label><textarea required rows="5" placeholder="Write your message"></textarea></div>
+      <button class="btn btn-gold" type="submit">SEND MESSAGE</button>
+      <p id="cDone" style="color:#9fc98a;margin-top:12px;display:none">Thank you. Your message has been received. Our team will reply soon.</p>
+    </form>
+    <div>
+      <div class="summary" style="margin-bottom:18px"><h3>CONTACT INFORMATION</h3>
+        <div class="row"><span>Phone</span><span>+92 300 1234567</span></div>
+        <div class="row"><span>WhatsApp</span><span>+92 300 1234567</span></div>
+        <div class="row"><span>Email</span><span>support@mhglobalstore.pk</span></div>
+        <div class="row"><span>Support Hours</span><span>24/7</span></div>
+        <a class="btn btn-gold btn-wide" href="https://wa.me/923001234567" target="_blank" rel="noopener" style="margin-top:14px">CHAT ON WHATSAPP</a>
+      </div>
+      <div class="summary"><h3>CUSTOMER SUPPORT</h3>
+        <p style="color:var(--muted);font-size:15px">For order questions, keep your order number ready and message us on WhatsApp for the fastest reply. You can also track your order yourself on the Track Order page.</p>
+        <a class="btn btn-dark btn-wide" href="track.html" style="margin-top:14px">TRACK YOUR ORDER</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="chrome-bottom"></div>
+<script src="store.js"></script>
+<script>
+mountChrome('contact');
+$('#heroSlot').innerHTML = heroHTML('CONTACT US','We Are Here To Help');
+$('#cForm').onsubmit = e => { e.preventDefault(); e.target.reset(); $('#cDone').style.display='block'; toast('Message sent'); };
+</script>
+</body>
+</html>

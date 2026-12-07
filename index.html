@@ -153,9 +153,7 @@
   requestAnimationFrame(tick);
 
   function enterStore() {
-    document.getElementById('intro').classList.add('hide');
-    var s = document.getElementById('store');
-    s.classList.add('show'); s.setAttribute('aria-hidden', 'false');
+    location.href = 'store/home.html';
   }
   document.getElementById('exploreBtn').addEventListener('click', enterStore);
 </script>

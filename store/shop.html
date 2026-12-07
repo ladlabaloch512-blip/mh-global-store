@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+
+<section class="block" style="padding-top:36px">
+  <div class="wrap shop-layout">
+    <aside class="filters">
+      <h3>Filters</h3>
+      <h5>Categories</h5>
+      <div id="catList"></div>
+      <h5>Price</h5>
+      <input type="range" id="priceRange" min="5000" max="12000" step="100" value="12000">
+      <div class="price-row" style="margin-top:10px">
+        <input type="number" id="priceMin" placeholder="Min" value="0">
+        <span>-</span>
+        <input type="number" id="priceMax" placeholder="Max" value="12000">
+      </div>
+      <h5>Sort By</h5>
+      <select id="sortSel">
+        <option value="best">Best Selling</option>
+        <option value="new">Newest</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name A to Z</option>
+      </select>
+    </aside>
+    <div>
+      <div class="shop-tools">
+        <span class="count-txt" id="countTxt"></span>
+        <span class="count-txt">Showing all products of M.H GLOBAL STORE</span>
+      </div>
+      <div class="grid" id="shopGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+    </div>
+  </div>
+</section>
+
+<div id="chrome-bottom"></div>
+<script src="store.js"></script>
+<script>
+mountChrome('shop');
+$('#heroSlot').innerHTML = heroHTML('ALL PRODUCTS','Browse Our Collection');
+const params = new URLSearchParams(location.search);
+let selCat = params.get('cat') || 'All';
+const tagFilter = params.get('tag') || '';
+function renderCats(){
+  const all = ['All', ...CATS];
+  $('#catList').innerHTML = all.map(c=>`<span class="catlink${c===selCat?' sel':''}" data-cat="${c}">${c}</span>`).join('');
+  $$('#catList .catlink').forEach(el=>el.onclick=()=>{ selCat=el.dataset.cat; renderCats(); render(); });
+}
+function render(){
+  let list = PRODUCTS.slice();
+  if(tagFilter) list = list.filter(p=>p.tag===tagFilter);
+  if(selCat!=='All') list = list.filter(p=>p.cat===selCat || p.sub===selCat);
+  const min = +($('#priceMin').value||0), max = +($('#priceMax').value||999999);
+  list = list.filter(p=>p.price>=min && p.price<=max);
+  const s = $('#sortSel').value;
+  if(s==='low') list.sort((a,b)=>a.price-b.price);
+  if(s==='high') list.sort((a,b)=>b.price-a.price);
+  if(s==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(s==='best') list.sort((a,b)=>b.reviews-a.reviews);
+  $('#countTxt').textContent = list.length + ' product' + (list.length===1?'':'s');
+  gridInto('#shopGrid', list);
+}
+['priceMin','priceMax','sortSel'].forEach(id=>$('#'+id).addEventListener('input', render));
+$('#priceRange').addEventListener('input', e=>{ $('#priceMax').value = e.target.value; render(); });
+renderCats(); render();
+</script>
+</body>
+</html>

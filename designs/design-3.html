@@ -112,9 +112,7 @@
 <button id="replay" onclick="location.reload()">REPLAY INTRO</button>
 <script>
   document.getElementById('exploreBtn').addEventListener('click', function () {
-    document.getElementById('intro').classList.add('hide');
-    var s = document.getElementById('store');
-    s.classList.add('show'); s.setAttribute('aria-hidden', 'false');
+    location.href = '../store/home.html';
   });
   
   var c = document.getElementById('counter'), n = 0;

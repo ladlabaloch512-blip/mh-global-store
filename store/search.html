@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+<section class="block" style="padding-top:36px">
+  <div class="wrap shop-layout">
+    <aside class="filters">
+      <h3>Filters</h3>
+      <h5>Categories</h5>
+      <div id="catList"></div>
+      <h5>Sort By</h5>
+      <select id="sortSel"><option value="best">Best Selling</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name A to Z</option></select>
+    </aside>
+    <div>
+      <form class="searchbox" id="againForm" style="display:flex;max-width:460px;margin-bottom:18px">
+        <input id="againInput" placeholder="Search products..." style="flex:1"><button>Search</button>
+      </form>
+      <div class="shop-tools"><span class="count-txt" id="countTxt"></span></div>
+      <div class="grid" id="resGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+      <div id="noRes"></div>
+    </div>
+  </div>
+</section>
+<div id="chrome-bottom"></div>
+<script src="store.js"></script>
+<script>
+mountChrome('');
+const q = (new URLSearchParams(location.search).get('q') || '').trim();
+$('#heroSlot').innerHTML = heroHTML('SEARCH RESULTS', q ? 'Results for \u201C' + q + '\u201D' : 'Find Your Product');
+$('#againInput').value = q;
+let selCat = 'All';
+function renderCats(){
+  $('#catList').innerHTML = ['All',...CATS].map(c=>`<span class="catlink${c===selCat?' sel':''}" data-cat="${c}">${c}</span>`).join('');
+  $$('#catList .catlink').forEach(el=>el.onclick=()=>{ selCat=el.dataset.cat; renderCats(); render(); });
+}
+function render(){
+  const needle = q.toLowerCase();
+  let list = PRODUCTS.filter(p=>!needle || p.name.toLowerCase().includes(needle) || p.cat.toLowerCase().includes(needle) || p.sub.toLowerCase().includes(needle));
+  if(selCat!=='All') list = list.filter(p=>p.cat===selCat || p.sub===selCat);
+  const s = $('#sortSel').value;
+  if(s==='low') list.sort((a,b)=>a.price-b.price);
+  if(s==='high') list.sort((a,b)=>b.price-a.price);
+  if(s==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(s==='best') list.sort((a,b)=>b.reviews-a.reviews);
+  $('#countTxt').textContent = list.length + ' result' + (list.length===1?'':'s');
+  gridInto('#resGrid', list);
+  $('#noRes').innerHTML = list.length ? '' : `<div class="empty-box" style="margin-top:8px"><h3>NO RESULTS FOUND</h3><p>We could not find anything for \u201C${q}\u201D. Check the spelling or try a general word like watch, perfume or shoes.</p><br><a class="btn btn-gold" href="shop.html">BROWSE ALL PRODUCTS</a></div>`;
+}
+$('#sortSel').addEventListener('input', render);
+$('#againForm').onsubmit = e => { e.preventDefault(); const v=$('#againInput').value.trim(); if(v) location.href='search.html?q='+encodeURIComponent(v); };
+renderCats(); render();
+</script>
+</body>
+</html>

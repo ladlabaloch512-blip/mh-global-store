@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Track Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+<section class="block" style="padding-top:36px">
+  <div class="wrap" style="max-width:820px">
+    <form id="tForm">
+      <div class="field"><label>Order Number</label><input required id="tNum" placeholder="e.g. MH-123456"></div>
+      <div class="field"><label>Phone Number or Email (used in the order)</label><input required id="tId" placeholder="03XX XXXXXXX or you@example.com"></div>
+      <button class="btn btn-gold" type="submit">TRACK ORDER</button>
+    </form>
+    <div id="tResult" style="margin-top:20px"></div>
+  </div>
+</section>
+<div id="chrome-bottom"></div>
+<script src="store.js"></script>
+<script>
+mountChrome('track');
+$('#heroSlot').innerHTML = heroHTML('TRACK ORDER','Follow Your Parcel');
+const STEPS = [
+ ['box','Processing'], ['check','Shipped'], ['truck','Out for Delivery'], ['shield','Delivered']
+];
+$('#tForm').onsubmit = e => {
+  e.preventDefault();
+  const num = $('#tNum').value.trim().toUpperCase();
+  const ident = $('#tId').value.trim();
+  const orders = JSON.parse(localStorage.getItem('mh_orders')||'{}');
+  const o = orders[num];
+  const box = $('#tResult');
+  if(!o || (o.phone !== ident && o.email !== ident)){
+    box.innerHTML = `<div class="empty-box"><h3>ORDER NOT FOUND</h3><p>We could not match this order number with that phone or email. Please check the details and try again, or message us on WhatsApp and we will track it for you.</p></div>`;
+    return;
+  }
+  const stage = Math.min(o.status ?? 1, 3);
+  box.innerHTML = `<div class="summary"><h3>ORDER ${num} &mdash; TOTAL ${fmt(o.total)}</h3>
+    <div class="track-steps">${STEPS.map((s,i)=>`<div class="step${i<=stage?' done':''}"><div class="dot">${ICONS[s[0]]}</div><span>${s[1]}</span></div>`).join('')}</div>
+    <p style="color:var(--muted);text-align:center;margin-top:14px">Current status: <strong style="color:var(--gold-2)">${STEPS[stage][1]}</strong>. Delivery normally takes 2 to 4 working days all over Pakistan.</p></div>`;
+};
+</script>
+</body>
+</html>
