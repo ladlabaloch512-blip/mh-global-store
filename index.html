@@ -48,7 +48,7 @@
     background:#eec26a; transform:translateX(-50%) rotate(45deg); }
 
   /* Centre stage */
-  .hero { position:relative; margin-top:2.2vh; width:min(800px, 94vw); text-align:center; z-index:3; }
+  .hero { position:relative; margin-top:1vh; width:min(800px, 94vw); text-align:center; z-index:3; }
 
   /* Animated earth backdrop behind the globe: a background layer whose
      position is moved by JavaScript, so the world map keeps drifting */
@@ -66,7 +66,7 @@
      JavaScript turns it in place (rotateY sway, like the earth turning)
      and a gold ring turns around it. */
   .globeWrap {
-    position:relative; z-index:1; width:min(430px, 80vw, 54vh); aspect-ratio:560/470; margin:1.6vh auto 0;
+    position:relative; z-index:1; width:min(505px, 88vw, 61vh); aspect-ratio:560/470; margin:1vh auto 0;
   }
   #globe {
     width:100%; height:100%; display:block;
@@ -74,7 +74,7 @@
   }
   h1.title {
     position:relative; z-index:2;
-    margin-top:2.6vh; font-size:clamp(28px, 5.6vw, 56px); font-weight:900; letter-spacing:.08em;
+    margin-top:1.3vh; font-size:clamp(28px, 5.6vw, 56px); font-weight:900; letter-spacing:.08em;
     background:linear-gradient(#fff2c4, #f7c948 45%, #a8741a 80%, #f7c948);
     -webkit-background-clip:text; background-clip:text; color:transparent;
     text-shadow:0 0 26px rgba(255,180,60,.12);
@@ -90,7 +90,7 @@
   }
 
   /* Podium, built in code */
-  .podium { position:relative; width:min(620px, 92vw); height:52px; margin-top:1.4vh; }
+  .podium { position:relative; width:min(620px, 92vw); height:44px; margin-top:.8vh; }
   .podium .step { position:absolute; left:50%; transform:translateX(-50%); border-radius:50%;
     border:2px solid rgba(255,190,70,.75); background:radial-gradient(ellipse at 50% 35%, #241a08, #060403 70%);
     box-shadow:0 0 22px rgba(255,170,40,.28); }
@@ -105,16 +105,9 @@
     background:none; border:0; cursor:pointer; padding:0;
     transition:transform .25s ease, filter .25s ease;
   }
-  #exploreBtn img { width:min(330px, 74vw); display:block; mix-blend-mode:screen;
+  #exploreBtn img { width:min(350px, 76vw); display:block;
     filter:drop-shadow(0 0 10px rgba(255,170,40,.35)); }
-  #exploreBtn::after {
-    content:""; position:absolute; inset:6% 4%; border-radius:999px;
-    background:linear-gradient(115deg, transparent 30%, rgba(255,240,190,.45) 50%, transparent 70%);
-    background-size:250% 100%; background-position:120% 0; mix-blend-mode:screen;
-    transition:background-position .6s ease; pointer-events:none;
-  }
-  #exploreBtn:hover { transform:scale(1.045) translateY(-2px); filter:brightness(1.18); }
-  #exploreBtn:hover::after { background-position:-60% 0; }
+  #exploreBtn:hover { transform:scale(1.045) translateY(-2px); filter:brightness(1.15); }
   #exploreBtn:hover img { filter:drop-shadow(0 0 26px rgba(255,185,55,.95)); }
 
   /* gold spheres from the design, as page elements */
@@ -175,7 +168,7 @@
     <div class="podium" aria-hidden="true">
       <div class="step s3"></div><div class="step s2"></div><div class="step s1"></div>
     </div>
-    <button id="exploreBtn" aria-label="Explore Store"><img src="assets/button.png?v=3" alt="Explore Store"></button>
+    <button id="exploreBtn" aria-label="Explore Store"><img src="assets/button-new.png?v=1" alt="Explore Store"></button>
   </div>
 </div>
 
