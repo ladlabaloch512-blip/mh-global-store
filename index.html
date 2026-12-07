@@ -15,6 +15,17 @@
     display:flex; align-items:center; justify-content:center;
     transition:opacity .8s ease, visibility .8s;
   }
+  /* Screen fill: the design picture itself, enlarged to cover the whole
+     screen and softly blurred, sits behind the exact stage. On screens
+     wider or taller than 16:9 the sides/top/bottom show this gold fill
+     instead of black bars, on every screen size. */
+  .fill {
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:url('assets/intro-exact.png?v=1') center center / cover no-repeat;
+    filter:blur(28px) brightness(.6) saturate(1.15);
+    transform:scale(1.12);
+  }
+  .stage { z-index:1; }
   #intro.hide { opacity:0; visibility:hidden; pointer-events:none; }
   .stage {
     position:relative;
@@ -79,6 +90,7 @@
 <body>
 
 <div id="intro">
+  <div class="fill" aria-hidden="true"></div>
   <div class="stage">
     <img class="base" src="assets/intro-exact.png?v=1" alt="M.H Global Store - Style That Defines You">
     <div class="backdropDrift" aria-hidden="true"><img src="assets/intro-exact.png?v=1" alt=""></div>
