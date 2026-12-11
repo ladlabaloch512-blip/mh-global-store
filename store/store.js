@@ -200,3 +200,30 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('scroll', sweep, { passive: true });
   setTimeout(() => els.forEach(el => el.classList.add('in')), 6000);
 });
+
+/* Animation layer helpers (12 Dec 2026) */
+document.addEventListener('DOMContentLoaded', () => {
+  const bar = document.createElement('div'); bar.id = 'mhProgress'; document.body.appendChild(bar);
+  const top = document.createElement('button'); top.id = 'mhTop'; top.textContent = '↑'; top.setAttribute('aria-label','Back to top');
+  top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' }); document.body.appendChild(top);
+  const hdr = document.querySelector('header.site');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    top.classList.toggle('show', h.scrollTop > 600);
+    if (hdr) hdr.classList.toggle('scrolled', h.scrollTop > 10);
+  }, { passive: true });
+  document.querySelectorAll('.hero').forEach(hero => {
+    for (let i = 0; i < 22; i++) {
+      const s = document.createElement('span'); s.className = 'spark';
+      s.style.left = Math.random() * 100 + '%'; s.style.top = (55 + Math.random() * 45) + '%';
+      s.style.animationDuration = (3.5 + Math.random() * 4) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      hero.appendChild(s);
+    }
+  });
+  document.addEventListener('click', e => {
+    const heart = e.target.closest('.heart');
+    if (heart) { heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop'); }
+  });
+});
