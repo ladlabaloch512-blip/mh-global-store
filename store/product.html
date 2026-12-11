@@ -6,7 +6,7 @@
 <title>M.H GLOBAL STORE — Product</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store.css?v=20261212b">
+<link rel="stylesheet" href="store.css?v=20261212c">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -26,8 +26,8 @@
         <div class="stars" id="pStars" style="margin-top:8px"></div>
         <div class="price" style="margin-top:12px;justify-content:flex-start"><span class="old" id="pOld"></span><span class="new" id="pNew" style="font-size:26px;color:var(--gold-2)"></span><span class="badge" id="pOff" style="position:static"></span></div>
         <p class="desc" id="pDesc"></p>
-        <div class="opt-label">Colour</div>
-        <div class="swatches" id="swatches"></div>
+        <div id="colourBlock"><div class="opt-label">Colour: <span id="colourName"></span></div>
+        <div class="swatches" id="swatches"></div></div>
         <div id="sizeBlock">
         <div class="opt-label">Size</div>
         <div class="field" style="max-width:220px"><select id="sizeSel"><option>M</option><option>S</option><option>L</option><option>XL</option></select></div>
@@ -60,7 +60,7 @@
 </section>
 
 <div id="chrome-bottom"></div>
-<script src="store.js?v=20261212b"></script>
+<script src="store.js?v=20261212c"></script>
 <script>
 mountChrome('shop');
 $$('[data-ic]').forEach(s=>s.innerHTML = ICONS[s.dataset.ic].replace('<svg','<svg style="width:22px;height:22px;fill:var(--gold)"'));
@@ -69,12 +69,13 @@ const p = byId(id) || PRODUCTS[0];
 document.title = 'M.H GLOBAL STORE — ' + p.name;
 const gallery = p.id==='watch-gold'
   ? ['watch-hd.jpg', 'watch-hd-2.jpg', 'watch-hd-3.jpg', 'watch-hd-4.jpg']
-  : [p.img, ...PRODUCTS.filter(x=>x.cat===p.cat && x.id!==p.id).map(x=>x.img), ...PRODUCTS.filter(x=>x.cat!==p.cat).slice(0,2).map(x=>x.img)].slice(0,5);
+  : [p.img];
 const mainImg = $('#mainImg');
 function setMain(src, el){
   mainImg.src = IMG + src;
   $$('#thumbs img').forEach(t=>t.classList.toggle('sel', t===el));
 }
+if(gallery.length<2) $('#thumbs').style.display='none';
 $('#thumbs').innerHTML = gallery.map((g,i)=>`<img src="${IMG}${g}" data-g="${g}" class="${i===0?'sel':''}" alt="View ${i+1}">`).join('');
 $$('#thumbs img').forEach(t=>t.onclick=()=>setMain(t.dataset.g, t));
 setMain(gallery[0], $('#thumbs img'));
@@ -100,8 +101,10 @@ $('#pNew').textContent = fmt(p.price);
 $('#pOff').textContent = '-' + Math.round((1-p.price/p.mrp)*100) + '%';
 $('#pDesc').textContent = p.desc + ' Premium quality, checked before dispatch and packed with care by M.H GLOBAL STORE.';
 const cols = [['#c9a24b','Gold'],['#1c1c1c','Black'],['#7a4a21','Brown'],['#b9bec6','Silver']];
+if(!['Fashion & Clothing','Accessories','Watches'].includes(p.cat)) $('#colourBlock').style.display='none';
+$('#colourName').textContent = cols[0][1];
 $('#swatches').innerHTML = cols.map((c,i)=>`<span class="swatch${i===0?' sel':''}" title="${c[1]}" style="background:${c[0]}"></span>`).join('');
-$$('.swatch').forEach(s=>s.onclick=()=>{ $$('.swatch').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); });
+$$('.swatch').forEach((s,i)=>s.onclick=()=>{ $$('.swatch').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); $('#colourName').textContent = cols[i][1]; });
 let qty = 1;
 $('#qPlus').onclick = ()=>{ qty++; $('#qVal').value = qty; };
 $('#qMinus').onclick = ()=>{ if(qty>1) qty--; $('#qVal').value = qty; };

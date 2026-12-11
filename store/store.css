@@ -483,3 +483,50 @@ footer a:hover{color:var(--gold-2);padding-left:4px}
 .gal-main img{transition:opacity .35s ease}
 input,select,textarea{transition:border-color .25s ease,box-shadow .25s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.22);outline:none}
+
+/* ---------- Audit fixes + improvements (12 Dec 2026) ---------- */
+.wrap.header-in{padding:12px 22px}
+@media(max-width:1420px){ .searchbox input{width:130px} nav.main a{padding:9px 9px} .logo .logo-name{font-size:19px} .header-in{gap:16px} }
+.card .btns .btn{min-width:0}
+@media(max-width:1240px){ .card .btn svg{display:none} }
+#resGrid,#popGrid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){ #resGrid,#popGrid{grid-template-columns:repeat(2,1fr)} }
+.cat-tile{background:#f3ece1}
+.cat-tile img{object-fit:contain}
+.heart{width:36px;height:36px}
+.iconbtn{width:42px;height:42px}
+.newsletter button,.newsletter .btn{min-height:42px}
+.has-drop.open .drop{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.crumbs{font-size:13px;color:var(--muted);padding:14px 0 0}
+.crumbs a{color:var(--gold-2)}
+.crumbs span{margin:0 6px;color:#6b6250}
+.stock-line{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.stock-line b{color:#7fc97f;font-weight:600}
+#mhBottomNav{display:none}
+@media(max-width:760px){
+  #mhBottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:180;background:rgba(8,7,4,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  #mhBottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--gold-2);padding:4px 0;position:relative}
+  #mhBottomNav svg{width:21px;height:21px;fill:var(--gold-2)}
+  #mhBottomNav .count{position:absolute;top:0;right:calc(50% - 20px)}
+  body{padding-bottom:64px}
+  #mhTop{bottom:78px}
+  .sticky-buy{position:fixed;left:0;right:0;bottom:58px;z-index:170;display:flex;gap:8px;padding:10px 12px;background:rgba(8,7,4,.97);border-top:1px solid var(--line)}
+  .sticky-buy .btn{flex:1;padding:12px 6px;font-size:13.5px}
+}
+.countdown{display:inline-block;margin-top:8px;padding:6px 16px;border:1px solid var(--gold);border-radius:4px;color:var(--gold-2);font-weight:600;letter-spacing:1px;font-size:14px}
+.card .btns .btn{font-size:12px;padding:9px 4px}
+.card .btn svg{width:13px;height:13px}
+@media(max-width:640px){
+  .wrap.header-in{padding:10px 12px;gap:7px}
+  .logo{gap:8px}.logo img{width:44px;height:44px}
+  .logo .logo-name{font-size:16.5px}
+  .header-actions{gap:2px}
+  .iconbtn{width:38px;height:38px}
+}
+.card .btn svg{display:none}
+@media(max-width:640px){ .card .btns .btn{padding:7px 1px} }
+.card .btns .btn{font-size:11.5px;padding:9px 2px;letter-spacing:0}
+@media(max-width:640px){ .card .btns .btn{font-size:11px;padding:7px 1px} }
+@keyframes mhFadeIn{from{opacity:0}to{opacity:1}}
+body{animation:mhFadeIn .5s ease both}

@@ -48,7 +48,7 @@ function cardHTML(p){
   return `<article class="card">
     <a class="imgbox" href="product.html?id=${p.id}">
       ${off>0?`<span class="badge">-${off}%</span>`:''}
-      <img src="${IMG}${p.img}" alt="${p.name}" data-cycle="${p.id}">
+      <img src="${IMG}${p.img}" alt="${p.name}" loading="lazy" data-cycle="${p.id}">
     </a>
     <button class="heart${wished}" data-id="${p.id}" aria-label="Add to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg></button>
     <div class="cbody">
@@ -141,7 +141,7 @@ function footerHTML(){
     <span class="t">${ICONS.truck} Fast Delivery</span>
     <span class="t">${ICONS.ret} Easy Return</span>
     <span class="t">${ICONS.headset} 24/7 Support</span>
-    <span class="t">${ICONS.star} Trusted by Millions</span>
+    <span class="t">${ICONS.star} Trusted Store</span>
     <span class="follow">Follow Us: <a href="#" aria-label="Facebook">${ICONS.fb}</a><a href="#" aria-label="Instagram">${ICONS.ig}</a><a href="#" aria-label="YouTube">${ICONS.yt}</a><a href="#" aria-label="TikTok">${ICONS.tt}</a></span>
   </div></div>
   <footer class="site"><div class="wrap">
@@ -226,4 +226,64 @@ document.addEventListener('DOMContentLoaded', () => {
     const heart = e.target.closest('.heart');
     if (heart) { heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop'); }
   });
+});
+
+/* Audit improvements (12 Dec 2026): bottom nav, dropdown touch, crumbs,
+   sticky buy, stock line, countdown, search suggestions */
+document.addEventListener('DOMContentLoaded', () => {
+  const page = location.pathname.split('/').pop();
+  /* mobile bottom navigation */
+  const nav = document.createElement('nav'); nav.id = 'mhBottomNav';
+  nav.innerHTML = [['home.html','__home','Home'],['shop.html','box','Shop'],['wishlist.html','heart','Wishlist'],['cart.html','cart','Cart'],['track.html','truck','Track']]
+    .map(x => `<a href="${x[0]}">${x[1]==='__home' ? '<svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>' : (ICONS[x[1]] || '')}${x[2]}${x[0]==='cart.html'?'<span class="count cart-count">0</span>':''}${x[0]==='wishlist.html'?'<span class="count wish-count">0</span>':''}</a>`).join('');
+  document.body.appendChild(nav);
+  if (typeof refreshCounts === 'function') refreshCounts();
+  /* categories dropdown: tap/click toggles (touch laptops, tablets) */
+  document.querySelectorAll('.has-drop > a').forEach(a => a.addEventListener('click', e => {
+    if (matchMedia('(hover:none)').matches) { e.preventDefault(); a.parentElement.classList.toggle('open'); }
+  }));
+  /* breadcrumbs */
+  const hero = document.querySelector('.hero');
+  const crumbFor = { 'shop.html':'Shop', 'search.html':'Search', 'cart.html':'Cart', 'checkout.html':'Checkout', 'wishlist.html':'Wishlist' };
+  if (hero && (crumbFor[page] || page === 'product.html' || page === 'category.html')) {
+    let label = crumbFor[page] || '';
+    if (page === 'category.html') label = new URLSearchParams(location.search).get('cat') || 'Category';
+    if (page === 'product.html') { const p = byId(new URLSearchParams(location.search).get('id')); label = p ? p.name : 'Product'; }
+    const c = document.createElement('div'); c.className = 'wrap crumbs';
+    c.innerHTML = `<a href="home.html">Home</a><span>/</span>${page==='product.html' ? '<a href="shop.html">Shop</a><span>/</span>' : ''}${label}`;
+    hero.after(c);
+  }
+  /* product: stock + delivery estimate + sticky buy bar (mobile) */
+  if (page === 'product.html') {
+    const p = byId(new URLSearchParams(location.search).get('id'));
+    const info = document.querySelector('.pd-info');
+    if (p && info) {
+      const d1 = new Date(Date.now() + 2*864e5), d2 = new Date(Date.now() + 4*864e5);
+      const f = d => d.toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+      const line = document.createElement('div'); line.className = 'stock-line';
+      line.innerHTML = `<span><b>In Stock</b></span><span>Order today, delivery ${f(d1)} to ${f(d2)}</span><span>Free delivery</span>`;
+      info.querySelector('.desc')?.after(line);
+      const bar = document.createElement('div'); bar.className = 'sticky-buy';
+      bar.innerHTML = `<button class="btn btn-gold" id="stickyAdd">ADD TO CART</button><button class="btn btn-dark" id="stickyBuy">BUY NOW</button>`;
+      document.body.appendChild(bar);
+      bar.querySelector('#stickyAdd').onclick = () => document.querySelector('#addBtn')?.click();
+      bar.querySelector('#stickyBuy').onclick = () => document.querySelector('#buyBtn')?.click();
+    }
+  }
+  /* special offers countdown to midnight */
+  document.querySelectorAll('.sec-head').forEach(h => {
+    if (!/SPECIAL OFFERS/.test(h.textContent)) return;
+    const cd = document.createElement('div'); cd.className = 'countdown'; h.appendChild(cd);
+    const tick = () => { const now = new Date(); const end = new Date(now); end.setHours(23,59,59,999);
+      let s = Math.max(0, Math.floor((end - now)/1000));
+      cd.textContent = 'Ends in ' + String(Math.floor(s/3600)).padStart(2,'0') + ':' + String(Math.floor(s%3600/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+    tick(); setInterval(tick, 1000);
+  });
+  /* search suggestions */
+  const sb = document.querySelector('.searchbox input');
+  if (sb && typeof PRODUCTS !== 'undefined') {
+    const dl = document.createElement('datalist'); dl.id = 'mhSuggest';
+    dl.innerHTML = PRODUCTS.map(p => `<option value="${p.name}">`).join('') + CATS.map(c => `<option value="${c}">`).join('');
+    document.body.appendChild(dl); sb.setAttribute('list','mhSuggest');
+  }
 });
