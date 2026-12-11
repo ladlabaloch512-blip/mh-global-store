@@ -3,7 +3,7 @@
   --gold:#c9a24b; --gold-2:#e8c877; --gold-3:#8a6d2f;
   --black:#0a0a0a; --panel:#131313; --panel-2:#1a1a1a;
   --line:#3a3220; --text:#f2ead8; --muted:#b8ab8d;
-  --serif:'Cinzel',serif; --script:'Great Vibes',cursive; --sans:'Jost',sans-serif;
+  --serif:'Cinzel',serif; --script:'Poppins',sans-serif; --sans:'Poppins',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -409,3 +409,10 @@ nav.main .has-drop{display:flex;align-items:center}
   .feature h3{font-size:14.5px;margin-bottom:4px}
   .feature p{font-size:12.5px;line-height:1.5}
 }
+
+/* ---------- Font change (11 Dec 2026, Snow order): Poppins smooth normal ---------- */
+.logo .logo-tag{font-style:italic;font-weight:300;font-size:13.5px;letter-spacing:.4px}
+.hero p,.sec-head p,.video-panel p{font-style:italic;font-weight:300}
+.sec-head p{font-size:17px;letter-spacing:.4px}
+.hero p{font-size:clamp(19px,2.6vw,27px)}
+.gold-band .band-script{font-style:italic;font-weight:300;font-size:clamp(24px,3.6vw,36px)}
