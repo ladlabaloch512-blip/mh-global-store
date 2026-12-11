@@ -349,7 +349,7 @@ footer li a:hover{color:var(--gold-2)}
 .hero-split img,.video-panel img{animation:l3Hero 7s ease-in-out infinite,l3Drop 5s ease-in-out infinite}
 
 /* ---------- Hero background + readable header font (11 Dec 2026) ---------- */
-.hero{background-image:url('../assets/hero-bg2.jpg');background-position:center}
+.hero{background-image:url('../assets/hero-bg3.jpg');background-position:center}
 body{font-weight:400}
 .topbar{font-size:13px;font-weight:500}
 nav.main a{font-size:15.5px;font-weight:500;letter-spacing:.3px}
