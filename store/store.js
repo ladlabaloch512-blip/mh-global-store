@@ -285,3 +285,23 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(dl); sb.setAttribute('list','mhSuggest');
   }
 });
+
+/* Smoothness extras: hero parallax + card tilt (12 Dec 2026) */
+document.addEventListener('DOMContentLoaded', () => {
+  const hero = document.querySelector('.hero');
+  if (hero) addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y < innerHeight) hero.style.backgroundPosition = 'center ' + (y * 0.28) + 'px';
+  }, { passive: true });
+  if (matchMedia('(hover:hover)').matches) {
+    document.addEventListener('mousemove', e => {
+      const card = e.target.closest('.card');
+      document.querySelectorAll('.card.tilted').forEach(c => { if (c !== card) { c.style.transform = ''; c.classList.remove('tilted'); } });
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.classList.add('tilted');
+      card.style.transform = `perspective(800px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+    }, { passive: true });
+  }
+});
