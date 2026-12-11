@@ -386,3 +386,26 @@ nav.main .has-drop{display:flex;align-items:center}
 .gallery .main-img{background:#f3ece1}
 .gallery .main-img img{padding:0;background:#f3ece1}
 @media(max-width:640px){.hero h1{font-size:30px;letter-spacing:1.5px}}
+
+/* ---------- Mobile compact cards + why cards (11 Dec 2026, Snow phone check) ---------- */
+@media(max-width:640px){
+  .grid{gap:12px}
+  .card .imgbox{aspect-ratio:1.05}
+  .card .cbody{padding:8px 8px 10px;gap:3px}
+  .card h3{font-size:13.5px;line-height:1.25;min-height:0}
+  .card .stars{display:none}
+  .card .price{gap:6px}
+  .card .price .old{font-size:12px}
+  .card .price .new{font-size:15px}
+  .card .btns{gap:5px;padding-top:5px;width:100%}
+  .card .btns .btn{font-size:11.5px;padding:7px 2px;gap:4px}
+  .card .btn svg{width:12px;height:12px}
+  .badge{font-size:11px;padding:2px 7px;top:8px;left:8px}
+  .heart{width:28px;height:28px;top:4px;right:4px}
+  .heart svg{width:18px;height:18px}
+  .features{gap:12px}
+  .feature{padding:16px 12px}
+  .feature svg{width:30px;height:30px;margin-bottom:7px}
+  .feature h3{font-size:14.5px;margin-bottom:4px}
+  .feature p{font-size:12.5px;line-height:1.5}
+}
