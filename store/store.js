@@ -102,7 +102,7 @@ function headerHTML(active){
     <span class="tb-side">${ICONS.truck} Free Shipping All Over Pakistan</span>
     <span class="tb-mid">${ICONS.crown.replace('class="crown"','width="14" height="14"')} Premium Quality &nbsp;|&nbsp; Trusted Store</span>
     <span class="tb-side">${ICONS.headset} Customer Support: 24/7</span>
-    <span class="tb-social"><a href="#" data-net="fb" aria-label="Facebook">${ICONS.fb}</a><a href="#" data-net="ig" aria-label="Instagram">${ICONS.ig}</a><a href="#" data-net="yt" aria-label="YouTube">${ICONS.yt}</a><a href="#" data-net="tt" aria-label="TikTok">${ICONS.tt}</a></span>
+    <span class="tb-social"><span aria-label="Facebook">${ICONS.fb}</span><span aria-label="Instagram">${ICONS.ig}</span><span aria-label="YouTube">${ICONS.yt}</span><span aria-label="TikTok">${ICONS.tt}</span></span>
   </div></div>
   <header class="site"><div class="wrap header-in">
     <button class="burger" id="burger" aria-label="Menu">${ICONS.menu}</button>
@@ -118,7 +118,7 @@ function headerHTML(active){
       <a href="track.html" class="${active==='track'?'active':''}">Track Order</a>
     </nav>
     <div class="header-actions">
-      <form class="searchbox" id="searchForm"><input id="searchInput" placeholder="Search products..."><button aria-label="Search">${ICONS.search}</button></form>
+      <form class="searchbox" id="searchForm"><input id="searchInput" placeholder="Search"><button aria-label="Search">${ICONS.search}</button></form>
       <a class="iconbtn" href="wishlist.html" aria-label="Wishlist">${ICONS.heart}<span class="count wish-count">0</span></a>
       <a class="iconbtn" href="cart.html" aria-label="Cart">${ICONS.cart}<span class="count cart-count">0</span></a>
     </div>
@@ -126,7 +126,7 @@ function headerHTML(active){
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head"><strong style="font-family:var(--serif);color:var(--gold-2)">MENU</strong><button class="iconbtn" id="drawerClose">\u2715</button></div>
-    <form class="searchbox" id="searchFormM" style="display:flex;margin-bottom:12px"><input id="searchInputM" placeholder="Search products..."><button aria-label="Search">${ICONS.search}</button></form>
+    <form class="searchbox" id="searchFormM" style="display:flex;margin-bottom:12px"><input id="searchInputM" placeholder="Search"><button aria-label="Search">${ICONS.search}</button></form>
     <a href="home.html">Home</a><a href="shop.html">Shop</a>
     ${CATS.map(c=>`<a href="category.html?cat=${encodeURIComponent(c)}">${c}</a>`).join('')}
     <a href="shop.html?tag=new">New Arrivals</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
@@ -142,7 +142,7 @@ function footerHTML(){
     <span class="t">${ICONS.ret} Easy Return</span>
     <span class="t">${ICONS.headset} 24/7 Support</span>
     <span class="t">${ICONS.star} Trusted Store</span>
-    <span class="follow">Follow Us: <a href="#" aria-label="Facebook">${ICONS.fb}</a><a href="#" aria-label="Instagram">${ICONS.ig}</a><a href="#" aria-label="YouTube">${ICONS.yt}</a><a href="#" aria-label="TikTok">${ICONS.tt}</a></span>
+    <span class="follow">Follow Us: <span aria-label="Facebook">${ICONS.fb}</span><span aria-label="Instagram">${ICONS.ig}</span><span aria-label="YouTube">${ICONS.yt}</span><span aria-label="TikTok">${ICONS.tt}</span></span>
   </div></div>
   <footer class="site"><div class="wrap">
     <div class="foot-grid">
@@ -159,9 +159,7 @@ function footerHTML(){
         <li><a href="policies.html#privacy">Privacy Policy</a></li><li><a href="policies.html#terms">Terms &amp; Conditions</a></li>
         <li><a href="policies.html#shipping">Shipping Policy</a></li><li><a href="policies.html#returns">Return &amp; Refund Policy</a></li>
         <li><a href="policies.html#cancel">Cancellation Policy</a></li></ul></div>
-      <div><h4>NEWSLETTER</h4>
-        <p style="color:var(--muted);font-size:14.5px">Subscribe for new arrivals and special offers.</p>
-        <form class="newsletter" id="newsForm"><input type="email" required placeholder="Your email address"><button>Subscribe</button></form>
+      <div><h4>GET IN TOUCH</h4>
         <p style="color:var(--muted);font-size:14.5px;margin-top:16px">WhatsApp: +92 300 1234567<br>Email: support@mhglobalstore.pk</p>
       </div>
     </div>
@@ -181,7 +179,7 @@ function mountChrome(active){
   $('#burger').onclick = () => openD(true);
   $('#drawerClose').onclick = () => openD(false);
   scrim.onclick = () => openD(false);
-  $('#newsForm').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Subscribed. Welcome to M.H GLOBAL STORE'); };
+  const nf=$('#newsForm'); if(nf) nf.onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Subscribed. Welcome to M.H GLOBAL STORE'); };
 }
 function heroHTML(title, sub){
   return `<div class="hero"><div class="hero-in"><h1>${title}</h1><p>${sub}</p></div></div>`;

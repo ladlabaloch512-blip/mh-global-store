@@ -6,7 +6,7 @@
 <title>M.H GLOBAL STORE — Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store.css?v=20261212c">
+<link rel="stylesheet" href="store.css?v=20261212d">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -96,15 +96,17 @@
 </section>
 
 <div id="chrome-bottom"></div>
-<script src="store.js?v=20261212c"></script>
+<script src="store.js?v=20261212d"></script>
 <script>
 mountChrome('home');
 const catImg = {'Men':'shirt-hd.jpg','Women':'handbag-hd.jpg','Fashion & Clothing':'jacket-hd.jpg','Watches':'watch-hd.jpg','Perfumes':'perfume-hd.jpg','Accessories':'sunglasses-hd.jpg','Electronics':'earbuds-hd.jpg','Home & Lifestyle':'store-interior.jpg'};
 $('#catTiles').innerHTML = CATS.map(c=>`<a class="cat-tile" href="category.html?cat=${encodeURIComponent(c)}"><img src="${IMG}${catImg[c]}" alt="${c}"><span class="cap">${c.toUpperCase()}</span></a>`).join('');
-gridInto('#newGrid', PRODUCTS.filter(p=>p.tag==='new').concat(PRODUCTS.filter(p=>p.tag==='feat')).slice(0,4));
-gridInto('#bestGrid', PRODUCTS.filter(p=>p.tag==='best').slice(0,4));
-gridInto('#offerGrid', PRODUCTS.filter(p=>p.tag==='offer').concat(PRODUCTS.filter(p=>p.tag==='best')).slice(0,4));
-gridInto('#featGrid', PRODUCTS.filter(p=>p.tag==='feat').concat(PRODUCTS.filter(p=>p.tag==='best')).slice(0,4));
+const usedIds=new Set();
+const pick=(list,n)=>{const o=[];for(const p of list){if(o.length>=n)break;if(!usedIds.has(p.id)){usedIds.add(p.id);o.push(p);}}return o;};
+gridInto('#newGrid', pick(PRODUCTS.filter(p=>p.tag==='new').concat(PRODUCTS),4));
+gridInto('#bestGrid', pick(PRODUCTS.filter(p=>p.tag==='best').concat(PRODUCTS),4));
+gridInto('#offerGrid', pick(PRODUCTS.filter(p=>p.tag==='offer').concat(PRODUCTS),4));
+gridInto('#featGrid', PRODUCTS.filter(p=>p.tag==='feat').slice(0,2));
 $('#whyGrid').innerHTML = [
  ['shield','Premium Quality','Checked before dispatch, exactly as shown.'],
  ['star','Trusted Store','Honest prices and real products, all over Pakistan.'],
@@ -119,7 +121,7 @@ const homeReviews = [
  ['Usman Ali','Multan',5,'Perfume is original and long lasting. Cash on delivery made it easy. Recommended store.'],
  ['Hira Shahid','Rawalpindi',5,'Sunglasses look premium and came in a nice box. Will buy again for my brother.'],
 ];
-const revCard = r => `<div class="review-card"><div class="who"><span class="avatar">${r[0].split(' ').map(w=>w[0]).join('')}</span><span class="meta"><span class="name">${r[0]}</span><span class="city">${r[1]}</span></span><span class="verified">Verified Purchase</span></div><div class="stars">${starStr(r[2])}</div><p>${r[3]}</p></div>`;
+const revCard = r => `<div class="review-card"><div class="who"><span class="meta"><span class="name">${r[0]}</span><span class="city">${r[1]}</span></span><span class="verified">Verified Purchase</span></div><div class="stars">${starStr(r[2])}</div><p>${r[3]}</p></div>`;
 $('#reviewGrid').innerHTML = [...homeReviews, ...homeReviews].map(revCard).join('');
 $('#homeNews').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Subscribed. Welcome to M.H GLOBAL STORE'); };
 </script>

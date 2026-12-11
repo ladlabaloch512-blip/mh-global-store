@@ -530,3 +530,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 @media(max-width:640px){ .card .btns .btn{font-size:11px;padding:7px 1px} }
 @keyframes mhFadeIn{from{opacity:0}to{opacity:1}}
 body{animation:mhFadeIn .5s ease both}
+
+/* ---------- AI slop removal (12 Dec 2026, Snow global rules + video tells) ---------- */
+.hero h1{background:none;-webkit-text-fill-color:#f3d27a;color:#f3d27a;animation:none}
+.btn-gold{background:#c9a24b}
+.btn-dark{border:0}
+.badge{background:#c9a24b;animation:none}
+.card,.review-card{background:#fff;box-shadow:none}
+.card:hover{box-shadow:none}
+.card .btns{width:100%}
+.card .btns .btn{flex:1 1 0;min-width:0;font-size:12.5px;padding:10px 4px}
+.sec-head p{display:none}
+.feature{background:transparent;border:0;border-top:2px solid var(--gold);border-radius:0}
+.feature:hover{box-shadow:none}
+.verified{border:0;border-radius:0;padding:0}
+.hero .spark{display:none}
+.stars,.review-card .stars{animation:none}
+.video-panel{background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.82)),url('../assets/products/store-interior.jpg') center/cover}
+.countdown{border:0}
+.tb-social span,.follow span{display:inline-block}
+#featGrid{grid-template-columns:repeat(2,1fr);max-width:920px;margin:0 auto}
+@media(max-width:640px){#featGrid{grid-template-columns:repeat(2,1fr)}}
