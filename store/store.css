@@ -551,3 +551,7 @@ body{animation:mhFadeIn .5s ease both}
 .tb-social span,.follow span{display:inline-block}
 #featGrid{grid-template-columns:repeat(2,1fr);max-width:920px;margin:0 auto}
 @media(max-width:640px){#featGrid{grid-template-columns:repeat(2,1fr)}}
+
+/* Sticky buy bar is mobile-only (12 Dec 2026, Snow screenshot) */
+.sticky-buy{display:none}
+@media(max-width:760px){.sticky-buy{display:flex}}
