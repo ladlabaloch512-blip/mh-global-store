@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Customer Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css?v=20261211c">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+<section class="block" style="padding-top:36px">
+  <div class="wrap">
+    <div class="big-rating">
+      <div class="num">4.9</div>
+      <div class="stars" style="font-size:22px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p style="color:var(--muted);margin-top:6px">Overall store rating from verified customer reviews</p>
+    </div>
+    <div class="grid grid-rev" id="allReviews" style="margin-top:36px"></div>
+
+    <div style="max-width:680px;margin:52px auto 0">
+      <div class="sec-head"><h2>WRITE A REVIEW</h2><p>Share Your Experience</p></div>
+      <form id="rForm">
+        <div class="field"><label>Your Name</label><input required id="rName" placeholder="Full name"></div>
+        <div class="field"><label>Your Rating</label>
+          <select id="rStars"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select></div>
+        <div class="field"><label>Your Review</label><textarea required id="rText" rows="4" placeholder="How was your experience with M.H GLOBAL STORE?"></textarea></div>
+        <button class="btn btn-gold" type="submit">SUBMIT REVIEW</button>
+      </form>
+    </div>
+  </div>
+</section>
+<div id="chrome-bottom"></div>
+<script src="store.js?v=20261211c"></script>
+<script>
+mountChrome('');
+$('#heroSlot').innerHTML = heroHTML('CUSTOMER REVIEWS','Real Feedback From Real Customers');
+const seed = [
+ ['Ahmed Raza','Lahore',5,'Ordered the premium watch and the quality is better than I expected. Packing was excellent and delivery was quick.'],
+ ['Fatima Noor','Karachi',5,'The handbag is beautiful and exactly like the pictures. I have already ordered twice more from this store.'],
+ ['Bilal Hussain','Islamabad',5,'Earbuds sound great and the price was the best I found. Customer support replied on WhatsApp within minutes.'],
+ ['Ayesha Khan','Faisalabad',4,'Good quality shirt, fitting is perfect. Delivery took one extra day but the support team kept me updated.'],
+ ['Usman Ali','Multan',5,'Perfume is original and long lasting. Cash on delivery made it easy. Recommended store.'],
+ ['Hira Shahid','Rawalpindi',5,'Sunglasses look premium and came in a nice box. Will buy again for my brother.'],
+];
+function renderReviews(){
+  const extra = JSON.parse(localStorage.getItem('mh_reviews')||'[]');
+  const all = [...extra, ...seed];
+  $('#allReviews').innerHTML = all.map(r=>`<div class="review-card"><div class="who"><span class="avatar">${r[0].split(' ').map(w=>w[0]).join('')}</span><span class="meta"><span class="name">${r[0]}</span><span class="city">${r[1]}</span></span><span class="verified">Verified Purchase</span></div><div class="stars">${starStr(r[2])}</div><p>${r[3]}</p></div>`).join('');
+}
+renderReviews();
+$('#rForm').onsubmit = e => {
+  e.preventDefault();
+  const extra = JSON.parse(localStorage.getItem('mh_reviews')||'[]');
+  extra.unshift([$('#rName').value, 'Pakistan', +$('#rStars').value, $('#rText').value]);
+  localStorage.setItem('mh_reviews', JSON.stringify(extra));
+  e.target.reset(); renderReviews(); toast('Thank you for your review');
+  window.scrollTo({top: 300, behavior:'smooth'});
+};
+</script>
+</body>
+</html>

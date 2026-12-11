@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H Global Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:#030202; color:#e9c979; overflow:hidden;
+    font-family:Georgia, serif;
+  }
+
+  /* ---------- Intro: a real web page built from layered elements.
+     The wall and floor are code. The rich pieces (side columns with the
+     banners, plants and spheres, the world map backdrop, the podium)
+     are the design's own crops used as page elements. The globe is the
+     Flow animation. Title, tagline and button are real page elements. */
+  #intro {
+    position:fixed; inset:0; z-index:10; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 30%, rgba(255,166,40,.13), transparent 60%),
+      repeating-linear-gradient(90deg, #050403 0 74px, #0a0806 74px 76px, #161006 76px 79px, #0a0806 79px 81px, #050403 81px 155px),
+      #030202;
+    transition:opacity .8s ease, visibility .8s;
+  }
+  #intro.hide { opacity:0; visibility:hidden; pointer-events:none; }
+
+  /* reflective floor, coded */
+  .floor {
+    position:absolute; left:0; right:0; bottom:0; height:15%; z-index:1;
+    background:linear-gradient(#0a0703, #171006 55%, #050403);
+    border-top:2px solid rgba(255,190,80,.5);
+    box-shadow:0 -12px 44px rgba(255,170,40,.14);
+  }
+
+  /* side columns: the design's own banner + plant + sphere columns */
+  .col {
+    position:absolute; top:0; height:86%; z-index:2; pointer-events:none;
+    -webkit-mask-image:linear-gradient(#000 88%, transparent 99%);
+            mask-image:linear-gradient(#000 88%, transparent 99%);
+  }
+  .col.left  { left:0; }
+  .col.right { right:0; }
+  @media (max-width:900px) { .col { display:none; } }
+
+  /* world map backdrop behind the globe, drifts slowly */
+  .backdropWrap {
+    position:absolute; left:50%; top:calc(50% - 128px); transform:translate(-50%,-50%);
+    width:min(1020px, 115vw); z-index:1; pointer-events:none; opacity:.55;
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 52%, transparent 71%);
+            mask-image:radial-gradient(ellipse at center, #000 52%, transparent 71%);
+  }
+  .backdropWrap img { width:100%; display:block; will-change:transform; }
+
+  .hero { position:relative; z-index:3; width:min(820px, 96vw); text-align:center;
+    display:flex; flex-direction:column; align-items:center; }
+
+  /* the Flow globe */
+  .globeWrap { position:relative; width:min(430px, 80vw, 45vh); aspect-ratio:1; }
+  #globe {
+    width:100%; height:100%; display:block;
+    /* the Flow square holds a sliver of title at its very bottom; clip it */
+    clip-path:inset(0 0 5.25% 0);
+  }
+
+  h1.title {
+    margin-top:1vh; font-family:'Cinzel', Georgia, serif;
+    font-size:clamp(27px, 5.4vw, 54px); font-weight:900; letter-spacing:.08em; white-space:nowrap;
+    background:linear-gradient(#fff2c4, #f7c948 45%, #a8741a 80%, #f7c948);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 7px rgba(0,0,0,.85));
+  }
+  .crownRule { display:flex; align-items:center; gap:12px; margin-top:.8vh; width:min(430px, 72vw); }
+  .crownRule::before, .crownRule::after {
+    content:""; flex:1; height:1px;
+    background:linear-gradient(90deg, transparent, #c9962e, transparent);
+  }
+  .crownRule span { color:#e9b64f; font-size:19px; line-height:1; }
+  .tagline {
+    margin-top:.7vh; font-family:'Great Vibes', cursive;
+    font-size:clamp(25px, 4vw, 42px); color:#f3d27a;
+    text-shadow:0 2px 12px rgba(0,0,0,.9);
+  }
+
+  /* podium (design crop) with the real button over its pictured button */
+  .podiumWrap { position:relative; width:min(860px, 96vw); margin-top:.4vh; }
+  .podiumWrap img.podium { width:100%; display:block; }
+  #exploreBtn {
+    position:absolute; left:50%; top:63%; width:44%;
+    transform:translate(-50%,-50%);
+    background:none; border:0; padding:0; cursor:pointer; z-index:4;
+    transition:transform .25s ease, filter .25s ease;
+  }
+  #exploreBtn img { width:100%; display:block; filter:drop-shadow(0 0 12px rgba(255,170,40,.35)); }
+  #exploreBtn:hover { transform:translate(-50%,-50%) scale(1.045); filter:brightness(1.15); }
+  #exploreBtn:hover img { filter:drop-shadow(0 0 26px rgba(255,185,55,.95)); }
+  #exploreBtn:focus-visible { outline:2px solid #ffd977; outline-offset:3px; }
+
+  /* Store placeholder: the next design pictures build this out */
+  #store { position:fixed; inset:0; background:#070503; color:#e9c979; z-index:9;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    text-align:center; padding:24px; opacity:0; visibility:hidden; transition:opacity .8s, visibility .8s; }
+  #store.show { opacity:1; visibility:visible; }
+  #store h1 { font-family:'Cinzel', Georgia, serif; font-size:clamp(26px, 5vw, 46px); letter-spacing:.14em; }
+  #store p { color:#c8a75e; font-style:italic; }
+
+  /* client 3D logo, blended into the scene (11 Dec 2026) */
+  .logo3d { position:relative; width:100%; height:100%; perspective:1100px; animation:l3Float 6s ease-in-out infinite; }
+  .logo3d::before { content:""; position:absolute; inset:-16%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(240,200,110,.36), rgba(201,162,75,.15) 46%, transparent 68%);
+    animation:l3Pulse 5s ease-in-out infinite; }
+  .logo3d .disc { position:relative; width:100%; height:100%; border-radius:50%; overflow:hidden;
+    animation:l3Sway 8s ease-in-out infinite alternate;
+    filter:drop-shadow(0 26px 38px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(201,162,75,.35)); }
+  .logo3d .disc img { width:100%; height:100%; display:block; }
+  .logo3d .shine { position:absolute; inset:-25%; pointer-events:none; mix-blend-mode:screen;
+    background:linear-gradient(115deg, transparent 42%, rgba(255,244,214,.55) 50%, transparent 58%);
+    transform:translateX(-130%); animation:l3Shine 5.5s ease-in-out infinite; }
+  @keyframes l3Sway { from { transform:rotateY(-17deg) rotateX(3deg); } to { transform:rotateY(17deg) rotateX(-2deg); } }
+  @keyframes l3Float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+  @keyframes l3Pulse { 0%,100% { opacity:.7; transform:scale(1); } 50% { opacity:1; transform:scale(1.06); } }
+  @keyframes l3Shine { 0%,52% { transform:translateX(-130%); } 86%,100% { transform:translateX(130%); } }
+  @media (max-width:640px) { .backdropWrap { top:calc(50% - 74px); } }
+  /* opening styles switcher */
+  .oswitch { position:fixed; right:14px; bottom:12px; z-index:60; display:flex; align-items:center; gap:6px; background:rgba(10,8,4,.88); border:1px solid rgba(201,150,46,.55); border-radius:8px; padding:6px 9px; font-family:Georgia,serif; }
+  .oswitch span { color:#c9962e; font-size:10.5px; letter-spacing:1.5px; margin-right:2px; }
+  .oswitch a { color:#e8cf8f; text-decoration:none; font-size:12.5px; min-width:26px; height:26px; display:grid; place-items:center; border:1px solid rgba(201,150,46,.35); border-radius:5px; }
+  .oswitch a:hover { background:#c9962e; color:#171106; }
+  .oswitch a.cur { background:#c9962e; color:#171106; font-weight:700; }
+  @media(max-width:640px){ .oswitch { bottom:56px; } }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="floor" aria-hidden="true"></div>
+  <img class="col left"  src="assets/col-left.png?v=1"  alt="" aria-hidden="true">
+  <img class="col right" src="assets/col-right.png?v=2" alt="" aria-hidden="true">
+  <div class="backdropWrap" aria-hidden="true"><img id="backdrop" src="assets/backdrop3.jpg" alt=""></div>
+
+  <div class="hero">
+    <div class="globeWrap">
+      <div class="logo3d"><div class="disc"><img src="assets/logo3d.webp" alt="M.H GLOBAL STORE logo"><span class="shine"></span></div></div>
+    </div>
+    <h1 class="title">M.H GLOBAL STORE</h1>
+    <div class="crownRule" aria-hidden="true"><span>&#9819;</span></div>
+    <p class="tagline">Style That Defines You.</p>
+    <div class="podiumWrap">
+      <img class="podium" src="assets/podium.png?v=1" alt="" aria-hidden="true">
+      <button id="exploreBtn" aria-label="Explore Store"><img src="assets/button-new.png?v=1" alt="Explore Store"></button>
+    </div>
+  </div>
+</div>
+
+<main id="store" aria-hidden="true">
+  <h1>M.H GLOBAL STORE</h1>
+  <p>Style That Defines You.</p>
+  <p>The store pages will be built here from the next designs.</p>
+</main>
+
+<script>
+  function enterStore() {
+    location.href = 'store/home.html';
+  }
+  document.getElementById('exploreBtn').addEventListener('click', enterStore);
+</script>
+<nav class="oswitch"><span>OPENINGS</span><a href="designs/design-1.html">1</a><a href="designs/design-2.html">2</a><a href="designs/design-3.html">3</a><a href="designs/design-4.html">4</a><a href="designs/design-5.html">5</a></nav>
+</body>
+</html>

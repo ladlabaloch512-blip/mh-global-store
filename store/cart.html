@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css?v=20261211c">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+
+<section class="block" style="padding-top:36px">
+  <div class="wrap">
+    <div id="cartArea"></div>
+  </div>
+</section>
+
+<div id="chrome-bottom"></div>
+<script src="store.js?v=20261211c"></script>
+<script>
+mountChrome('');
+$('#heroSlot').innerHTML = heroHTML('SHOPPING CART','Your Selected Products');
+function render(){
+  const cart = getCart();
+  const area = $('#cartArea');
+  if(!cart.length){
+    area.innerHTML = `<div class="empty-box"><h3>YOUR CART IS EMPTY</h3><p>Add some products from the shop to see them here.</p><br><a class="btn btn-gold" href="shop.html">CONTINUE SHOPPING</a></div>`;
+    return;
+  }
+  const rows = cart.map((line,i)=>{ const p = byId(line.id); if(!p) return ''; return `<tr>
+    <td><div class="cart-item"><img src="${IMG}${p.img}" alt="${p.name}"><div><div style="font-weight:500">${p.name}</div><div style="color:var(--muted);font-size:13px">${p.cat}</div></div></div></td>
+    <td class="lbl" data-l="Price">${fmt(p.price)}</td>
+    <td><div class="qty"><button data-dec="${i}">-</button><input value="${line.qty}" readonly><button data-inc="${i}">+</button></div></td>
+    <td class="lbl" data-l="Total">${fmt(p.price*line.qty)}</td>
+    <td><button class="remove-btn" data-rem="${i}">Remove</button></td></tr>`; }).join('');
+  const sub = cart.reduce((a,l)=>a + byId(l.id).price*l.qty, 0);
+  area.innerHTML = `<div class="two-col">
+    <div style="overflow-x:auto"><table class="cart-table"><thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="margin-top:18px"><a class="btn btn-dark" href="shop.html">CONTINUE SHOPPING</a></div></div>
+    <div class="summary"><h3>ORDER SUMMARY</h3>
+      <div class="row"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+      <div class="row"><span>Delivery Charges</span><span class="free">FREE</span></div>
+      <div class="row total"><span>Total Amount</span><span>${fmt(sub)}</span></div>
+      <a class="btn btn-gold btn-wide" href="checkout.html" style="margin-top:16px">PROCEED TO CHECKOUT</a>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:12px">Free delivery all over Pakistan. Cash on Delivery available.</p>
+    </div></div>`;
+  $$('[data-inc]').forEach(b=>b.onclick=()=>{ const c=getCart(); c[+b.dataset.inc].qty++; setCart(c); render(); });
+  $$('[data-dec]').forEach(b=>b.onclick=()=>{ const c=getCart(); const i=+b.dataset.dec; if(c[i].qty>1) c[i].qty--; else c.splice(i,1); setCart(c); render(); });
+  $$('[data-rem]').forEach(b=>b.onclick=()=>{ const c=getCart(); c.splice(+b.dataset.rem,1); setCart(c); render(); });
+}
+render();
+</script>
+</body>
+</html>

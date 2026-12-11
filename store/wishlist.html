@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Wishlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css?v=20261211c">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+<section class="block" style="padding-top:36px">
+  <div class="wrap" id="wishArea"></div>
+</section>
+<div id="chrome-bottom"></div>
+<script src="store.js?v=20261211c"></script>
+<script>
+mountChrome('');
+$('#heroSlot').innerHTML = heroHTML('MY WISHLIST','Your Favourite Products');
+function render(){
+  const w = getWish();
+  const area = $('#wishArea');
+  if(!w.length){
+    area.innerHTML = `<div class="empty-box"><h3>YOUR WISHLIST IS EMPTY</h3><p>Tap the heart on any product to save it here.</p><br><a class="btn btn-gold" href="shop.html">GO TO SHOP</a></div>`;
+    return;
+  }
+  const rows = w.map(id=>{ const p=byId(id); if(!p) return ''; return `<tr>
+    <td><div class="cart-item"><img src="${IMG}${p.img}" alt="${p.name}"><div style="font-weight:500">${p.name}</div></div></td>
+    <td class="lbl" data-l="Price">${fmt(p.price)}</td>
+    <td><button class="btn btn-gold" data-add="${p.id}" style="padding:9px 16px">Add to Cart</button>
+        <button class="btn btn-dark" data-buy="${p.id}" style="padding:9px 16px">Buy Now</button></td>
+    <td><button class="remove-btn" data-rem="${p.id}">Remove from Wishlist</button></td></tr>`; }).join('');
+  area.innerHTML = `<div style="overflow-x:auto"><table class="cart-table"><thead><tr><th>Product</th><th>Price</th><th>Action</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  $$('[data-add]').forEach(b=>b.onclick=()=>addToCart(b.dataset.add));
+  $$('[data-buy]').forEach(b=>b.onclick=()=>{ addToCart(b.dataset.buy,1,true); location.href='checkout.html'; });
+  $$('[data-rem]').forEach(b=>b.onclick=()=>{ setWish(getWish().filter(x=>x!==b.dataset.rem)); render(); });
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css?v=20261211c">
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<section class="block" style="padding-top:34px">
+  <div class="wrap">
+    <div class="pd-layout">
+      <div class="gallery">
+        <div class="main-img" id="zoomBox"><img id="mainImg" src="" alt="Product"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="pd-info">
+        <h1 id="pName"></h1>
+        <div class="stars" id="pStars" style="margin-top:8px"></div>
+        <div class="price" style="margin-top:12px;justify-content:flex-start"><span class="old" id="pOld"></span><span class="new" id="pNew" style="font-size:26px;color:var(--gold-2)"></span><span class="badge" id="pOff" style="position:static"></span></div>
+        <p class="desc" id="pDesc"></p>
+        <div class="opt-label">Colour</div>
+        <div class="swatches" id="swatches"></div>
+        <div id="sizeBlock">
+        <div class="opt-label">Size</div>
+        <div class="field" style="max-width:220px"><select id="sizeSel"><option>M</option><option>S</option><option>L</option><option>XL</option></select></div>
+        </div>
+        <div class="opt-label">Quantity</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:stretch">
+          <div class="qty"><button id="qMinus">-</button><input id="qVal" value="1" readonly><button id="qPlus">+</button></div>
+          <button class="btn btn-gold" id="addBtn" style="flex:1;min-width:170px">ADD TO CART</button>
+        </div>
+        <div class="pd-actions" style="margin-top:12px">
+          <button class="btn btn-dark" id="buyBtn">BUY NOW</button>
+          <button class="btn btn-dark" id="wishBtn" style="flex:0 1 auto">ADD TO WISHLIST</button>
+        </div>
+        <div class="mini-trust">
+          <div class="mt"><span data-ic="shield"></span>Secure Payment</div>
+          <div class="mt"><span data-ic="truck"></span>Fast Delivery</div>
+          <div class="mt"><span data-ic="ret"></span>Easy Return</div>
+          <div class="mt"><span data-ic="headset"></span>24/7 Support</div>
+        </div>
+        <div class="info-box"><h4>DELIVERY INFORMATION</h4>
+          <p>Free delivery all over Pakistan. Orders are dispatched within 24 hours and normally reach you in 2 to 4 working days. Cash on Delivery is available.</p></div>
+        <div class="info-box"><h4>RETURN POLICY</h4>
+          <p>Easy 7-day return. If the product is unused and in its original packing, contact our support on WhatsApp and we will arrange the return or exchange.</p></div>
+      </div>
+    </div>
+
+    <div class="sec-head-left" style="margin-top:64px"><h2>Related Products</h2></div>
+    <div class="grid" id="relGrid"></div>
+  </div>
+</section>
+
+<div id="chrome-bottom"></div>
+<script src="store.js?v=20261211c"></script>
+<script>
+mountChrome('shop');
+$$('[data-ic]').forEach(s=>s.innerHTML = ICONS[s.dataset.ic].replace('<svg','<svg style="width:22px;height:22px;fill:var(--gold)"'));
+const id = new URLSearchParams(location.search).get('id') || 'watch-gold';
+const p = byId(id) || PRODUCTS[0];
+document.title = 'M.H GLOBAL STORE — ' + p.name;
+const gallery = p.id==='watch-gold'
+  ? ['watch-hd.jpg', 'watch-hd-2.jpg', 'watch-hd-3.jpg', 'watch-hd-4.jpg']
+  : [p.img, ...PRODUCTS.filter(x=>x.cat===p.cat && x.id!==p.id).map(x=>x.img), ...PRODUCTS.filter(x=>x.cat!==p.cat).slice(0,2).map(x=>x.img)].slice(0,5);
+const mainImg = $('#mainImg');
+function setMain(src, el){
+  mainImg.src = IMG + src;
+  $$('#thumbs img').forEach(t=>t.classList.toggle('sel', t===el));
+}
+$('#thumbs').innerHTML = gallery.map((g,i)=>`<img src="${IMG}${g}" data-g="${g}" class="${i===0?'sel':''}" alt="View ${i+1}">`).join('');
+$$('#thumbs img').forEach(t=>t.onclick=()=>setMain(t.dataset.g, t));
+setMain(gallery[0], $('#thumbs img'));
+/* zoom on hover */
+const zb = $('#zoomBox');
+zb.addEventListener('mousemove', e=>{ const r = zb.getBoundingClientRect(); mainImg.style.transformOrigin = ((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'; mainImg.style.transform='scale(1.9)'; });
+zb.addEventListener('mouseleave', ()=>{ mainImg.style.transform='scale(1)'; });
+/* swipe on mobile */
+let tx=null;
+zb.addEventListener('touchstart', e=>tx=e.touches[0].clientX, {passive:true});
+zb.addEventListener('touchend', e=>{
+  if(tx===null) return; const dx = e.changedTouches[0].clientX - tx; tx=null;
+  if(Math.abs(dx)<40) return;
+  const cur = gallery.indexOf(mainImg.src.split('/').pop());
+  const nxt = (cur + (dx<0?1:-1) + gallery.length) % gallery.length;
+  setMain(gallery[nxt], $$('#thumbs img')[nxt]);
+});
+$('#pName').textContent = p.name;
+if(!p.sizes) $('#sizeBlock').style.display = 'none';
+$('#pStars').innerHTML = starStr(p.rating) + `<span class="n">(${p.reviews} Reviews)</span>`;
+$('#pOld').textContent = fmt(p.mrp);
+$('#pNew').textContent = fmt(p.price);
+$('#pOff').textContent = '-' + Math.round((1-p.price/p.mrp)*100) + '%';
+$('#pDesc').textContent = p.desc + ' Premium quality, checked before dispatch and packed with care by M.H GLOBAL STORE.';
+const cols = [['#c9a24b','Gold'],['#1c1c1c','Black'],['#7a4a21','Brown'],['#b9bec6','Silver']];
+$('#swatches').innerHTML = cols.map((c,i)=>`<span class="swatch${i===0?' sel':''}" title="${c[1]}" style="background:${c[0]}"></span>`).join('');
+$$('.swatch').forEach(s=>s.onclick=()=>{ $$('.swatch').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); });
+let qty = 1;
+$('#qPlus').onclick = ()=>{ qty++; $('#qVal').value = qty; };
+$('#qMinus').onclick = ()=>{ if(qty>1) qty--; $('#qVal').value = qty; };
+$('#addBtn').onclick = ()=>addToCart(p.id, qty);
+$('#buyBtn').onclick = ()=>{ addToCart(p.id, qty, true); location.href='checkout.html'; };
+$('#wishBtn').onclick = ()=>toggleWish(p.id);
+gridInto('#relGrid', PRODUCTS.filter(x=>x.id!==p.id).slice(0,7));
+</script>
+</body>
+</html>

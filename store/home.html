@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css?v=20261211c">
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<div class="hero">
+  <div class="hero-in">
+    <img class="hero-logo3d" src="../assets/logo3d.webp" alt="M.H GLOBAL STORE" style="width:min(230px,58vw);margin:30px auto 12px">
+    <h1>M.H GLOBAL STORE</h1>
+    <p>Style That Defines You.</p>
+    <div class="btnrow">
+      <a class="btn btn-gold" href="shop.html">SHOP NOW</a>
+      <a class="btn btn-dark" href="shop.html?tag=offer">SPECIAL OFFERS</a>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>SHOP BY CATEGORIES</h2><p>Find Exactly What You Love</p></div>
+    <div class="cats" id="catTiles"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>NEW ARRIVALS</h2><p>Fresh In Store</p></div>
+    <div class="grid" id="newGrid"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>BEST SELLERS</h2><p>Loved By Our Customers</p></div>
+    <div class="grid" id="bestGrid"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>SPECIAL OFFERS</h2><p>Limited Time Prices</p></div>
+    <div class="grid" id="offerGrid"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>FEATURED PRODUCTS</h2><p>Hand Picked For You</p></div>
+    <div class="grid" id="featGrid"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>OUR BRAND</h2><p>The M.H Experience</p></div>
+    <div class="video-panel">
+      <img src="../assets/logo3d.webp" alt="M.H GLOBAL STORE brand film">
+      <h3>M.H GLOBAL STORE</h3>
+      <p>Style That Defines You.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>WHY CHOOSE US</h2><p>Quality You Can Trust</p></div>
+    <div class="features" id="whyGrid"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>CUSTOMER REVIEWS</h2><p>What Our Customers Say</p></div>
+    <div class="rev-marquee"><div class="rev-track" id="reviewGrid"></div></div>
+    <div style="text-align:center;margin-top:26px"><a class="btn btn-dark" href="reviews.html">READ ALL REVIEWS</a></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap" style="max-width:680px;text-align:center">
+    <div class="sec-head"><h2>NEWSLETTER</h2><p>Stay In Style</p></div>
+    <p style="color:var(--muted);margin-bottom:18px">Subscribe to get new arrivals, special offers and store news in your inbox.</p>
+    <form class="newsletter" id="homeNews"><input type="email" required placeholder="Your email address"><button>Subscribe</button></form>
+  </div>
+</section>
+
+<div id="chrome-bottom"></div>
+<script src="store.js?v=20261211c"></script>
+<script>
+mountChrome('home');
+const catImg = {'Men':'shirt-hd.jpg','Women':'handbag-hd.jpg','Fashion & Clothing':'jacket-hd.jpg','Watches':'watch-hd.jpg','Perfumes':'perfume-hd.jpg','Accessories':'sunglasses-hd.jpg','Electronics':'earbuds-hd.jpg','Home & Lifestyle':'store-interior.jpg'};
+$('#catTiles').innerHTML = CATS.map(c=>`<a class="cat-tile" href="category.html?cat=${encodeURIComponent(c)}"><img src="${IMG}${catImg[c]}" alt="${c}"><span class="cap">${c.toUpperCase()}</span></a>`).join('');
+gridInto('#newGrid', PRODUCTS.filter(p=>p.tag==='new').concat(PRODUCTS.filter(p=>p.tag==='feat')).slice(0,4));
+gridInto('#bestGrid', PRODUCTS.filter(p=>p.tag==='best').slice(0,4));
+gridInto('#offerGrid', PRODUCTS.filter(p=>p.tag==='offer').slice(0,4));
+gridInto('#featGrid', PRODUCTS.filter(p=>p.tag==='feat').concat(PRODUCTS.filter(p=>p.tag==='best')).slice(0,4));
+$('#whyGrid').innerHTML = [
+ ['shield','Premium Quality','Every product is checked before dispatch, so what you see is exactly what you get.'],
+ ['star','Trusted by Millions','Customers all over Pakistan trust M.H GLOBAL STORE for honest prices and real products.'],
+ ['headset','24/7 Support','Our support team is available day and night on WhatsApp, phone and email.'],
+ ['truck','Fast Delivery','Orders are packed with care and delivered fast, all over Pakistan.'],
+].map(f=>`<div class="feature">${ICONS[f[0]]}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const homeReviews = [
+ ['Ahmed Raza','Lahore',5,'Ordered the premium watch and the quality is better than I expected. Packing was excellent and delivery was quick.'],
+ ['Fatima Noor','Karachi',5,'The handbag is beautiful and exactly like the pictures. I have already ordered twice more from this store.'],
+ ['Bilal Hussain','Islamabad',5,'Earbuds sound great and the price was the best I found. Customer support replied on WhatsApp within minutes.'],
+ ['Ayesha Khan','Faisalabad',4,'Good quality shirt, fitting is perfect. Delivery took one extra day but the support team kept me updated.'],
+ ['Usman Ali','Multan',5,'Perfume is original and long lasting. Cash on delivery made it easy. Recommended store.'],
+ ['Hira Shahid','Rawalpindi',5,'Sunglasses look premium and came in a nice box. Will buy again for my brother.'],
+];
+const revCard = r => `<div class="review-card"><div class="who"><span class="avatar">${r[0].split(' ').map(w=>w[0]).join('')}</span><span class="meta"><span class="name">${r[0]}</span><span class="city">${r[1]}</span></span><span class="verified">Verified Purchase</span></div><div class="stars">${starStr(r[2])}</div><p>${r[3]}</p></div>`;
+$('#reviewGrid').innerHTML = [...homeReviews, ...homeReviews].map(revCard).join('');
+$('#homeNews').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Subscribed. Welcome to M.H GLOBAL STORE'); };
+</script>
+</body>
+</html>

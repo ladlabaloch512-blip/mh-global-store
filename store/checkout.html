@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.H GLOBAL STORE — Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css?v=20261211c">
+<style>
+.pay-opts{display:flex;flex-direction:column;gap:10px}
+.pay-opt{display:flex;align-items:center;gap:10px;background:#14120c;border:1px solid var(--line);border-radius:8px;padding:13px 14px;cursor:pointer;font-size:15.5px}
+.pay-opt input{accent-color:#c9a24b;width:18px;height:18px}
+.pay-opt.sel{border-color:var(--gold);background:#1a170d}
+.bank-box{margin-top:14px;background:#14120c;border:1px solid var(--gold);border-radius:10px;padding:18px}
+.bank-box h4{font-family:var(--serif);color:var(--gold-2);letter-spacing:1px;font-size:15px;margin-bottom:12px}
+.bank-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #221e14;font-size:15px}
+.bank-row:last-of-type{border-bottom:0}
+.bank-row .k{color:var(--muted);min-width:118px;font-size:13.5px;text-transform:uppercase;letter-spacing:.5px}
+.bank-row .v{font-weight:600;letter-spacing:.4px;flex:1;word-break:break-all}
+.copy-btn{background:linear-gradient(180deg,#f0d488,#c39a3f);color:#171106;border:0;font-weight:600;font-size:12.5px;padding:6px 13px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.bank-err{color:#e08a8a;font-size:14px;margin-top:8px;display:none}
+.receipt-name{color:var(--gold-2);font-size:14px;margin-top:8px}
+.ty-wrap{text-align:center}
+.ty-check{width:92px;height:92px;margin:0 auto 16px;display:block}
+.ty-check circle{fill:none;stroke:#c9a24b;stroke-width:2.4;stroke-dasharray:151;stroke-dashoffset:151;animation:tyDraw .8s ease forwards}
+.ty-check path{fill:none;stroke:#f0d488;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:tyDraw .5s ease .7s forwards}
+@keyframes tyDraw{to{stroke-dashoffset:0}}
+.ty-wrap h3{animation:tyUp .6s ease .3s both}
+.ty-wrap p{animation:tyUp .6s ease .5s both}
+.ty-wrap .ty-btns{animation:tyUp .6s ease .7s both}
+@keyframes tyUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="heroSlot"></div>
+
+<section class="block" style="padding-top:36px">
+  <div class="wrap" id="coArea"></div>
+</section>
+
+<div id="chrome-bottom"></div>
+<script src="store.js?v=20261211c"></script>
+<script>
+mountChrome('');
+$('#heroSlot').innerHTML = heroHTML('CHECKOUT','Complete Your Order');
+function render(){
+  const cart = getCart();
+  const area = $('#coArea');
+  if(!cart.length){
+    area.innerHTML = `<div class="empty-box"><h3>NOTHING TO CHECK OUT</h3><p>Your cart is empty. Add products first, then come back to checkout.</p><br><a class="btn btn-gold" href="shop.html">GO TO SHOP</a></div>`;
+    return;
+  }
+  const sub = cart.reduce((a,l)=>a + byId(l.id).price*l.qty, 0);
+  const lines = cart.map(l=>{ const p=byId(l.id); if(!p) return ''; return `<div class="row"><span>${p.name} \u00D7 ${l.qty}</span><span>${fmt(p.price*l.qty)}</span></div>`; }).join('');
+  area.innerHTML = `<form id="coForm"><div class="two-col">
+    <div>
+      <div class="field"><label>Full Name</label><input required id="fName" placeholder="Your full name"></div>
+      <div class="field"><label>Phone Number</label><input required id="fPhone" type="tel" placeholder="03XX XXXXXXX"></div>
+      <div class="field"><label>Email</label><input id="fEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Complete Address</label><textarea required id="fAddr" rows="3" placeholder="House, street, area"></textarea></div>
+      <div class="field"><label>City</label><input required id="fCity" placeholder="Your city"></div>
+      <div class="field"><label>Payment Method</label>
+        <div class="pay-opts">
+          <label class="pay-opt sel"><input type="radio" name="pay" value="Cash on Delivery" checked><span>Cash on Delivery (COD)</span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Bank Transfer"><span>Bank Transfer</span></label>
+        </div>
+        <div class="bank-box" id="bankBox" style="display:none">
+          <h4>BANK ACCOUNT DETAILS</h4>
+          <div class="bank-row"><span class="k">Bank</span><span class="v">Meezan Bank</span></div>
+          <div class="bank-row"><span class="k">Account Title</span><span class="v">M.H GLOBAL STORE</span><button type="button" class="copy-btn" data-copy="M.H GLOBAL STORE">COPY</button></div>
+          <div class="bank-row"><span class="k">Account No.</span><span class="v">0104 0101234567</span><button type="button" class="copy-btn" data-copy="01040101234567">COPY</button></div>
+          <div class="bank-row"><span class="k">IBAN</span><span class="v">PK36 MEZN 0001 0401 0123 4567</span><button type="button" class="copy-btn" data-copy="PK36MEZN0001040101234567">COPY</button></div>
+          <div class="field" style="margin-top:14px"><label>Upload Receipt</label><input type="file" id="fReceipt" accept="image/*,.pdf"></div>
+          <p class="receipt-name" id="receiptName"></p>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Transfer the total amount to this account, upload your payment receipt, then place your order.</p>
+          <p class="bank-err" id="bankErr">Please upload your payment receipt first, then place the order.</p>
+        </div>
+      </div>
+      <div class="field"><label>Order Notes (optional)</label><textarea id="fNotes" rows="2" placeholder="Anything we should know"></textarea></div>
+    </div>
+    <div class="summary"><h3>YOUR ORDER</h3>
+      ${lines}
+      <div class="row"><span>Delivery Charges</span><span class="free">FREE</span></div>
+      <div class="row total"><span>Total Amount</span><span>${fmt(sub)}</span></div>
+      <button class="btn btn-gold btn-wide" type="submit" style="margin-top:16px">PLACE ORDER</button>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:12px">By placing this order you agree to our <a href="policies.html#terms" style="text-decoration:underline">Terms &amp; Conditions</a>.</p>
+    </div></div></form>`;
+  const payRadios = $$('input[name="pay"]');
+  const syncPay = () => {
+    const bank = document.querySelector('input[name="pay"]:checked').value === 'Bank Transfer';
+    $('#bankBox').style.display = bank ? 'block' : 'none';
+    $$('.pay-opt').forEach(o => o.classList.toggle('sel', o.querySelector('input').checked));
+  };
+  payRadios.forEach(r => r.addEventListener('change', syncPay));
+  $$('.copy-btn').forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); }
+    catch(e) { const ta = document.createElement('textarea'); ta.value = b.dataset.copy; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    const old = b.textContent; b.textContent = 'COPIED'; setTimeout(() => b.textContent = old, 1600);
+  });
+  $('#fReceipt').addEventListener('change', e => {
+    $('#receiptName').textContent = e.target.files.length ? 'Receipt attached: ' + e.target.files[0].name : '';
+    $('#bankErr').style.display = 'none';
+  });
+  $('#coForm').onsubmit = e => {
+    e.preventDefault();
+    const pay = document.querySelector('input[name="pay"]:checked').value;
+    const receipt = $('#fReceipt').files.length ? $('#fReceipt').files[0].name : '';
+    if(pay === 'Bank Transfer' && !receipt){
+      $('#bankErr').style.display = 'block';
+      $('#bankBox').scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    const num = 'MH-' + Math.floor(100000 + Math.random()*900000);
+    const orders = JSON.parse(localStorage.getItem('mh_orders')||'{}');
+    orders[num] = { phone: $('#fPhone').value, email: $('#fEmail').value, total: sub, status: 0, date: new Date().toISOString(), pay: pay, receipt: receipt };
+    localStorage.setItem('mh_orders', JSON.stringify(orders));
+    setCart([]);
+    area.innerHTML = `<div class="empty-box ty-wrap">
+      <svg class="ty-check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+      <h3>ORDER PLACED. THANK YOU</h3>
+      <p>Your order number is <strong style="color:var(--gold-2)">${num}</strong>. Keep it safe to track your order.<br>Payment: <strong style="color:var(--gold-2)">${pay}</strong>${receipt ? '<br>Receipt received: ' + receipt : ''}<br>Our team will call you shortly to confirm your order.</p><br>
+      <div class="ty-btns"><a class="btn btn-gold" href="track.html">TRACK YOUR ORDER</a> <a class="btn btn-dark" href="shop.html">CONTINUE SHOPPING</a></div></div>`;
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+}
+render();
+</script>
+</body>
+</html>
