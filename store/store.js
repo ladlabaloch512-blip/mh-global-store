@@ -163,7 +163,7 @@ function footerHTML(){
         <p style="color:var(--muted);font-size:14.5px;margin-top:16px">WhatsApp: +92 300 1234567<br>Email: support@mhglobalstore.pk</p>
       </div>
     </div>
-    <div class="foot-bottom">\u00A9 2026 M.H GLOBAL STORE. All rights reserved. &nbsp;|&nbsp; Crafted by <b>ABIZ Global Services</b></div>
+    <div class="foot-bottom">\u00A9 2026 M.H GLOBAL STORE. All rights reserved. &nbsp;|&nbsp; Crafted by <a href="https://abizglobalservices.com" target="_blank" rel="noopener"><b>ABIZ Global Services</b></a></div>
   </div></footer>
   <div class="toast" id="toast"></div>`;
 }
