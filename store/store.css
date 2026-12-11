@@ -416,3 +416,16 @@ nav.main .has-drop{display:flex;align-items:center}
 .sec-head p{font-size:17px;letter-spacing:.4px}
 .hero p{font-size:clamp(19px,2.6vw,27px)}
 .gold-band .band-script{font-style:italic;font-weight:300;font-size:clamp(24px,3.6vw,36px)}
+
+/* ---------- Mobile fixes round 2 (12 Dec 2026, Snow screenshots) ---------- */
+@media(max-width:640px){
+  .topbar{display:none}
+  .card .btns{width:100%;gap:5px}
+  .card .btns .btn{flex:1 1 0;min-width:0;font-size:10.5px;padding:7px 1px;gap:3px;letter-spacing:0}
+  .card .btn svg{width:11px;height:11px;flex:none}
+  .feature{padding:14px 10px}
+  .feature svg{width:26px;height:26px;margin-bottom:6px}
+  .feature h3{font-size:13px;margin-bottom:3px}
+  .feature p{font-size:11.5px;line-height:1.45}
+}
+@media(max-width:640px){ .card .btn svg{display:none} .card .btns .btn{font-size:11px} }

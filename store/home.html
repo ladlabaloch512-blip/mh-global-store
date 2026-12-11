@@ -6,7 +6,7 @@
 <title>M.H GLOBAL STORE — Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store.css?v=20261211f">
+<link rel="stylesheet" href="store.css?v=20261212a">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -96,7 +96,7 @@
 </section>
 
 <div id="chrome-bottom"></div>
-<script src="store.js?v=20261211f"></script>
+<script src="store.js?v=20261212a"></script>
 <script>
 mountChrome('home');
 const catImg = {'Men':'shirt-hd.jpg','Women':'handbag-hd.jpg','Fashion & Clothing':'jacket-hd.jpg','Watches':'watch-hd.jpg','Perfumes':'perfume-hd.jpg','Accessories':'sunglasses-hd.jpg','Electronics':'earbuds-hd.jpg','Home & Lifestyle':'store-interior.jpg'};
@@ -106,10 +106,10 @@ gridInto('#bestGrid', PRODUCTS.filter(p=>p.tag==='best').slice(0,4));
 gridInto('#offerGrid', PRODUCTS.filter(p=>p.tag==='offer').slice(0,4));
 gridInto('#featGrid', PRODUCTS.filter(p=>p.tag==='feat').concat(PRODUCTS.filter(p=>p.tag==='best')).slice(0,4));
 $('#whyGrid').innerHTML = [
- ['shield','Premium Quality','Every product is checked before dispatch, so what you see is exactly what you get.'],
- ['star','Trusted by Millions','Customers all over Pakistan trust M.H GLOBAL STORE for honest prices and real products.'],
- ['headset','24/7 Support','Our support team is available day and night on WhatsApp, phone and email.'],
- ['truck','Fast Delivery','Orders are packed with care and delivered fast, all over Pakistan.'],
+ ['shield','Premium Quality','Checked before dispatch, exactly as shown.'],
+ ['star','Trusted by Millions','Honest prices and real products, all over Pakistan.'],
+ ['headset','24/7 Support','WhatsApp, phone and email, day and night.'],
+ ['truck','Fast Delivery','Packed with care, delivered fast nationwide.'],
 ].map(f=>`<div class="feature">${ICONS[f[0]]}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
 const homeReviews = [
  ['Ahmed Raza','Lahore',5,'Ordered the premium watch and the quality is better than I expected. Packing was excellent and delivery was quick.'],
