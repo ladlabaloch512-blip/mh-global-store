@@ -694,3 +694,7 @@ body.home .cat-tile .cap{text-transform:capitalize}
 .opt-label{font-size:14.5px;margin:12px 0 6px}
 .mini-trust{margin-top:14px;padding-top:12px}
 @media(max-width:900px){.pd-layout{grid-template-columns:1fr;max-width:560px}}
+
+/* Page hero heading centre on black (Snow 12 Dec) */
+.page-hero .hero-in{text-align:center}
+.page-hero h1,.page-hero p{margin-left:auto;margin-right:auto}
