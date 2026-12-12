@@ -663,3 +663,20 @@ body.home section.block .newsletter input{background:#fff;color:#1b1b1b}
 .searchbox input{width:185px}
 body.home section.block{padding:26px 0}
 body.home .cat-tile .cap{text-transform:capitalize}
+
+/* Card compact height: title-stars gap closed (Snow 12 Dec) */
+.card h3{min-height:1.3em;line-height:1.3}
+.card .cbody{gap:3px;padding:9px 10px 11px}
+.card .stars{line-height:1.1;margin-top:-1px}
+.card .imgbox{aspect-ratio:1.45}
+.price{line-height:1.25}
+@media(max-width:640px){.card h3{min-height:2.5em}.card .imgbox{aspect-ratio:1.28}}
+
+/* Card picture smaller + discount label tidy + title fit (Snow 12 Dec) */
+.card .imgbox{aspect-ratio:1.72}
+.card .imgbox img{object-fit:contain;padding:10px}
+.card .badge,.card .off{font-size:11px;padding:2px 7px;top:8px;left:8px;border-radius:3px;line-height:1.4}
+.card h3{width:100%;overflow-wrap:break-word}
+.grid-6 .card h3{font-size:13.5px}
+@media(max-width:640px){.card .imgbox{aspect-ratio:1.28}.card h3{font-size:13.5px}}
+.card h3{white-space:normal;display:block;overflow:visible;text-overflow:clip}
