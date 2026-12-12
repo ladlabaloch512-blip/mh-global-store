@@ -118,7 +118,7 @@ function headerHTML(active){
       <a href="track.html" class="${active==='track'?'active':''}">Track Order</a>
     </nav>
     <div class="header-actions">
-      <form class="searchbox" id="searchForm"><input id="searchInput" placeholder="Search"><button aria-label="Search">${ICONS.search}</button></form>
+      <form class="searchbox" id="searchForm"><input id="searchInput" placeholder="Search products..."><button aria-label="Search">${ICONS.search}</button></form>
       <a class="iconbtn" href="wishlist.html" aria-label="Wishlist">${ICONS.heart}<span class="count wish-count">0</span></a>
       <a class="iconbtn" href="cart.html" aria-label="Cart">${ICONS.cart}<span class="count cart-count">0</span></a>
     </div>
@@ -126,7 +126,7 @@ function headerHTML(active){
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head"><strong style="font-family:var(--serif);color:var(--gold-2)">MENU</strong><button class="iconbtn" id="drawerClose">\u2715</button></div>
-    <form class="searchbox" id="searchFormM" style="display:flex;margin-bottom:12px"><input id="searchInputM" placeholder="Search"><button aria-label="Search">${ICONS.search}</button></form>
+    <form class="searchbox" id="searchFormM" style="display:flex;margin-bottom:12px"><input id="searchInputM" placeholder="Search products..."><button aria-label="Search">${ICONS.search}</button></form>
     <a href="home.html">Home</a><a href="shop.html">Shop</a>
     ${CATS.map(c=>`<a href="category.html?cat=${encodeURIComponent(c)}">${c}</a>`).join('')}
     <a href="shop.html?tag=new">New Arrivals</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
@@ -141,7 +141,7 @@ function footerHTML(){
     <span class="t">${ICONS.truck} Fast Delivery</span>
     <span class="t">${ICONS.ret} Easy Return</span>
     <span class="t">${ICONS.headset} 24/7 Support</span>
-    <span class="t">${ICONS.star} Trusted Store</span>
+    <span class="t">${ICONS.star} Trusted by Millions</span>
     <span class="follow">Follow Us: <span aria-label="Facebook">${ICONS.fb}</span><span aria-label="Instagram">${ICONS.ig}</span><span aria-label="YouTube">${ICONS.yt}</span><span aria-label="TikTok">${ICONS.tt}</span></span>
   </div></div>
   <footer class="site"><div class="wrap">
@@ -182,7 +182,7 @@ function mountChrome(active){
   const nf=$('#newsForm'); if(nf) nf.onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Subscribed. Welcome to M.H GLOBAL STORE'); };
 }
 function heroHTML(title, sub){
-  return `<div class="hero"><div class="hero-in"><h1>${title}</h1><p>${sub}</p></div></div>`;
+  return `<div class="hero page-hero"><div class="hero-in"><div class="hero-crown">${ICONS.crown}</div><h1>${title}</h1><p>${sub}</p></div></div>`;
 }
 function gridInto(sel, list){ const el=$(sel); if(!el) return; el.innerHTML = list.map(cardHTML).join('') || '<div class="empty-box"><h3>No products found</h3><p>Try another category or search.</p></div>'; bindCards(el); }
 

@@ -6,12 +6,12 @@
 <title>M.H GLOBAL STORE — Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store.css?v=20261212h">
+<link rel="stylesheet" href="store.css?v=20261212i">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="home">
 <div id="chrome-top"></div>
 
 <div class="hero">
@@ -35,28 +35,28 @@
 
 <section class="block alt">
   <div class="wrap">
-    <div class="sec-head"><h2>NEW ARRIVALS</h2><p>Fresh In Store</p></div>
+    <div class="sec-head"><h2>NEW ARRIVALS</h2><a class="view-all" href="shop.html?tag=new">View All</a><p>Fresh In Store</p></div>
     <div class="grid" id="newGrid"></div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><h2>BEST SELLERS</h2><p>Loved By Our Customers</p></div>
+    <div class="sec-head"><h2>BEST SELLERS</h2><a class="view-all" href="shop.html?tag=best">View All</a><p>Loved By Our Customers</p></div>
     <div class="grid" id="bestGrid"></div>
   </div>
 </section>
 
 <section class="block alt">
   <div class="wrap">
-    <div class="sec-head"><h2>SPECIAL OFFERS</h2><p>Limited Time Prices</p></div>
+    <div class="sec-head"><h2>SPECIAL OFFERS</h2><a class="view-all" href="shop.html?tag=offer">View All</a><p>Limited Time Prices</p></div>
     <div class="grid" id="offerGrid"></div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><h2>FEATURED PRODUCTS</h2><p>Hand Picked For You</p></div>
+    <div class="sec-head"><h2>FEATURED PRODUCTS</h2><a class="view-all" href="shop.html?tag=feat">View All</a><p>Hand Picked For You</p></div>
     <div class="grid" id="featGrid"></div>
   </div>
 </section>
@@ -96,7 +96,7 @@
 </section>
 
 <div id="chrome-bottom"></div>
-<script src="store.js?v=20261212h"></script>
+<script src="store.js?v=20261212i"></script>
 <script>
 mountChrome('home');
 const catImg = {'Men':'shirt-hd.jpg','Women':'handbag-hd.jpg','Fashion & Clothing':'jacket-hd.jpg','Watches':'watch-hd.jpg','Perfumes':'perfume-hd.jpg','Accessories':'sunglasses-hd.jpg','Electronics':'earbuds-hd.jpg','Home & Lifestyle':'store-interior.jpg'};
@@ -109,7 +109,7 @@ gridInto('#offerGrid', pick(PRODUCTS.filter(p=>p.tag==='offer').concat(PRODUCTS)
 gridInto('#featGrid', PRODUCTS.filter(p=>p.tag==='feat').slice(0,2));
 $('#whyGrid').innerHTML = [
  ['shield','Premium Quality','Checked before dispatch, exactly as shown.'],
- ['star','Trusted Store','Honest prices and real products, all over Pakistan.'],
+ ['star','Trusted by Millions','Honest prices and real products, all over Pakistan.'],
  ['headset','24/7 Support','WhatsApp, phone and email, day and night.'],
  ['truck','Fast Delivery','Packed with care, delivered fast nationwide.'],
 ].map(f=>`<div class="feature">${ICONS[f[0]]}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
