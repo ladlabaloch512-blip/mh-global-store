@@ -680,3 +680,17 @@ body.home .cat-tile .cap{text-transform:capitalize}
 .grid-6 .card h3{font-size:13.5px}
 @media(max-width:640px){.card .imgbox{aspect-ratio:1.28}.card h3{font-size:13.5px}}
 .card h3{white-space:normal;display:block;overflow:visible;text-overflow:clip}
+
+/* Product page compact like client design (Snow 12 Dec) */
+.pd-layout{max-width:1020px;margin:0 auto;grid-template-columns:40% 1fr;gap:24px}
+.gallery .main-img{aspect-ratio:1.3}
+.gallery .thumbs img{width:58px;height:58px}
+.pd-info{padding:20px 22px}
+.pd-info h1{font-size:25px}
+.pd-info .desc{font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pd-info .info-box{display:none}
+.pd-actions .btn{padding:11px 10px;font-size:15px}
+.pd-info .price .new{font-size:22px}
+.opt-label{font-size:14.5px;margin:12px 0 6px}
+.mini-trust{margin-top:14px;padding-top:12px}
+@media(max-width:900px){.pd-layout{grid-template-columns:1fr;max-width:560px}}
